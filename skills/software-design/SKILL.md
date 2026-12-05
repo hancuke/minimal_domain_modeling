@@ -111,15 +111,16 @@ Hand off implementation only when requested and approved.
   handoff, or when physical placement clarifies a boundary (leaving internal details
   to `implement`).
 - Formulate the **Decision Packet & 10-Second Summary**:
-  ```text
-  [Phase Compass]   [Domain Model: ✅ Confirmed] ➔ [Software Design: ⏳ Gate Review] ➔ [Implement/TDD: ⏸ Pending]
-  [Decision Tension] <1-sentence core structural trade-off or placement conflict>
-  [Default Stance]   <Recommended seam/module layout + single decisive rationale>
-  [Impact Boundary]  Public Seam `<method(args)>` protecting `[INV-xx]`; unidirectional `<Caller> ➔ <Module> ➔ <Store>`
-  [Bounded Choices]  [1] Approve & proceed to implement/tdd (in-session)
-                     [2] Drill down in chat (inspect failure scenarios & alternative comparison)
-                     [3] Adjust seams or persist design to docs/ on demand
-  ```
+  > **Phase:** Model ✅ ➔ **Design ⏳** ➔ Implement/TDD ⏸
+  >
+  > **Tension:** <1-sentence core structural trade-off or placement conflict>
+  > **Recommend:** <Recommended seam/module layout + single decisive rationale>
+  > **Boundary:** `<method(args)>` protecting `[INV-xx]` · `<Caller> ➔ <Module> ➔ <Store>`
+  >
+  > **Next:**
+  > 1. Approve & proceed to `implement` / `tdd` (in-session)
+  > 2. Drill down in chat (inspect failure scenarios & alternative comparison)
+  > 3. Adjust seams or persist design to `docs/` on demand
 - *Intermediate deliverable:* Decision Packet, structural model with component responsibilities,
   dependency directions, state/effect owners, and minimal caller interfaces.
 - *Stopping condition:* Target structure supports all required scenarios; ownership

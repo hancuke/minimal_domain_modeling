@@ -90,15 +90,16 @@ the steps affected by the change.
 - Define collaboration sequences: initiating action, participants, decisions, and resulting facts.
 - When business facts, decisions, history, or commitments must remain available over time, read [Business facts and retention obligations](references/information-and-retention.md).
 - Formulate the **Decision Packet & 10-Second Summary**:
-  ```text
-  [Phase Compass]   [Domain Model: ⏳ Gate Review] ➔ [Software Design: ⏸ Pending] ➔ [TDD/Implement: ⏸ Pending]
-  [Decision Tension] <1-sentence statement of essential business tension or boundary choice>
-  [Default Stance]   <Recommended concept boundaries and rule ownership + core reason>
-  [Key Invariants]   [INV-01] <Rule description>, [INV-02] <Rule description>
-  [Bounded Choices]  [1] Approve & hand off to software-design (in-session)
-                     [2] Drill down in chat (inspect scenario traces / state matrix)
-                     [3] Adjust model or persist to docs/ on demand
-  ```
+  > **Phase:** **Model ⏳** ➔ Design ⏸ ➔ TDD ⏸
+  >
+  > **Tension:** <1-sentence statement of essential business tension or boundary choice>
+  > **Recommend:** <Recommended concept boundaries and rule ownership + core reason>
+  > **Invariants:** `[INV-01]` <Rule description> · `[INV-02]` <Rule description>
+  >
+  > **Next:**
+  > 1. Approve & hand off to `software-design` (in-session)
+  > 2. Drill down in chat (inspect scenario traces / state matrix)
+  > 3. Adjust model or persist to `docs/` on demand
 - *Intermediate deliverable:* Decision Packet with 10-Second Summary, candidate concept catalog, and tagged invariants.
 - *Stopping condition:* Every business rule has an owner; cross-concept collaborations and retention commitments have explicit participants.
 

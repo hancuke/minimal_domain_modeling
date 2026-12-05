@@ -79,15 +79,16 @@ without losing meaning.
     to split a 30-line private method.
 - **Decision Packet Protocol & decision-ready gates:** When pausing for approval or
   resolving ambiguities, present a standardized **Decision Packet**:
-  ```text
-  [Phase Compass]   [Phase A: ✅ Done] ➔ [Phase B: ⏳ Gate Review] ➔ [Phase C: ⏸ Pending]
-  [Decision Tension] Core conflict or trade-off in one sentence.
-  [Default Stance]   Opinionated recommendation + single decisive rationale.
-  [Impact Boundary]  Affected public seam, module boundary, or [INV-xx] invariant.
-  [Bounded Choices]  [1] Accept recommendation & proceed
-                     [2] Drill down in chat (inspect scenario traces / comparison)
-                     [3] Adjust constraint or persist to file on demand
-  ```
+  > **Phase:** Phase A ✅ ➔ **Phase B ⏳** ➔ Phase C ⏸
+  >
+  > **Tension:** Core conflict or trade-off in one sentence.
+  > **Recommend:** Opinionated recommendation + single decisive rationale.
+  > **Boundary:** Affected public seam, module boundary, or `[INV-xx]` invariant.
+  >
+  > **Next:**
+  > 1. Accept recommendation & proceed
+  > 2. Drill down in chat (inspect scenario traces / comparison)
+  > 3. Adjust constraint or persist to file on demand
   - **Good:** Give the reader an immediate stance to ratify or steer in seconds.
   - **Avoid:** Stop with open-ended questions ("What should we do?") or passive notifications ("Waiting for review").
 - **Constructive redirection on boundaries:** When refusing an out-of-scope request,
@@ -106,7 +107,7 @@ than treating them as mandatory outlines.
 | --- | --- | --- |
 | Conversational answer | A direct response to the question | Answer, explanation, necessary details |
 | Multi-stage workflow | Holistic progress orientation | **Phase Compass**, 10-Second Summary, core content |
-| Approval gate | High-leverage decision context | **Decision Packet** (Compass, Tension, Stance, Boundary, Bounded Choices) |
+| Approval gate | High-leverage decision context | **Decision Packet** (Phase, Tension, Recommend, Boundary, Next) |
 | Technical design | Core problem, interfaces, and trade-offs | 10-Second Summary, seams & boundaries, `[INV-xx]` lineage, on-demand drill-down |
 | Business model | Problem context, concepts & invariants | 10-Second Summary, concepts & responsibilities, `[INV-xx]`, on-demand scenarios |
 | Diagnostic review | Top-leverage issues & best ROI path | Top-3 Review Summary, ROI recommendation, on-demand secondary findings |

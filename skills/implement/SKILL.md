@@ -98,7 +98,7 @@ design boundaries.
 ### 1. Inspect and validate contract
 - Inspect the approved design or established behavior, relevant implementations,
   representative callers, and existing tests. Anchor status with the **Phase Compass**:
-  `[Phase Compass] [Software Design: ✅ Approved] ➔ [Implement: ⏳ In Progress] ➔ [Verification: ⏸ Pending]`
+  > **Phase:** Design ✅ ➔ **Implement ⏳** ➔ Verification ⏸
 - **Cross-session design intake (when implementing from a design document):**
   Treat the document as a design contract, not proof of implementation or
   verification. Confirm goal, scope, contracts, approval status, and unresolved

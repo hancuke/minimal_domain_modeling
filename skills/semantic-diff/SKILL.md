@@ -56,18 +56,20 @@ Translate the deterministic inventory into high-level meaning:
 
 ### 3. Deliver Decision Packet & Commit Proposal
 Present the in-session Decision Packet (< 15 lines) and stop for user review:
-```text
-[Phase Compass]   [Code Changes: 📦 Analyzed] ➔ [Semantic Diff: ⏳ Review Ready] ➔ [Commit/Handoff: ⏸ Pending]
-[Commit Proposal] <type>(<scope>): <intent summary grounded in capability/behavior>
-[Delta Summary]   <1-2 sentences summarizing capability & behavioral change>
-[Top-3 Leverage]  1. [INV-xx] / Behavioral Shift: <What changed + caller impact>
-                  2. Blast Radius & Seams: <Public contract/seam change + caller impact>
-                  3. Latent Risk: <Unhandled edge case, failure mode, or performance risk>
-[Verification]    <How tests validate the delta, noting any weakened assertions or gaps>
-[Bounded Choices] [1] Commit changes with proposed semantic message (in-session)
-                  [2] Drill down in chat (inspect full behavioral delta & edge cases)
-                  [3] Adjust commit message, or trigger documentation sync on demand
-```
+> **Phase:** Diff ✅ ➔ **Review ⏳** ➔ Commit/Handoff ⏸
+>
+> **Commit:** `<type>(<scope>): <intent summary grounded in capability/behavior>`
+> **Delta:** <1-2 sentences summarizing capability & behavioral change>
+> **Top-3 Leverage:**
+> 1. `[INV-xx]` / Behavioral Shift: <What changed + caller impact>
+> 2. Blast Radius & Seams: <Public contract/seam change + caller impact>
+> 3. Latent Risk: <Unhandled edge case, failure mode, or performance risk>
+> **Verification:** <How tests validate the delta, noting any weakened assertions or gaps>
+>
+> **Next:**
+> 1. Commit changes with proposed semantic message (in-session)
+> 2. Drill down in chat (inspect full behavioral delta & edge cases)
+> 3. Adjust commit message, or trigger documentation sync on demand
 
 ## Verification
 

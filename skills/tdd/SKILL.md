@@ -113,19 +113,19 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
 - State the protection tier (Business Invariant, System Property, or
   Implementation Constraint).
 - Present the **Decision Packet & Slice Summary**:
-  ```text
-  [Phase Compass]  [Implement: ⏳ TDD Loop] ➔ Slice 1/3
-  [Slice Backlog]  1. [ ] Empty cart checkout rejected (Current)
-                   2. [ ] Single item checkout confirmed
-                   3. [ ] Order already paid error [INV-01]
-  [Public Seam]    `payOrder(orderId, payment)` protecting Tier 1 [INV-01]
-  [Given-When-Then]- Given: An order in 'paid' status
-                   - When:  `payOrder` is called again
-                   - Then:  Throws `OrderAlreadyPaidError`; no new transaction
-  [Bounded Choices][1] Approve & run Red ➔ Green ➔ Refactor loop
-                   [2] Drill down in chat (adjust Given-When-Then or seam)
-                   [3] Reorder slice backlog
-  ```
+  > **Phase:** **TDD Loop ⏳** · Slice 1/3
+  >
+  > **Seam:** `payOrder(orderId, payment)` protecting Tier 1 `[INV-01]`
+  > **Scenario:** Given paid order · When `payOrder` called again · Then throws `OrderAlreadyPaidError` (no new transaction)
+  > **Slice Backlog:**
+  > 1. `[ ]` Empty cart checkout rejected (Current)
+  > 2. `[ ]` Single item checkout confirmed
+  > 3. `[ ]` Order already paid error `[INV-01]`
+  >
+  > **Next:**
+  > 1. Approve & run Red ➔ Green ➔ Refactor loop
+  > 2. Drill down in chat (adjust Given-When-Then or seam)
+  > 3. Reorder slice backlog
 - *Intermediate deliverable:* Decision Packet with Slice Backlog and declared seam.
 - *Stopping condition:* The seam and protection goal are unambiguous; the
   Seam & Protection Gate is satisfied.

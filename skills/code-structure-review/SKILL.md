@@ -134,17 +134,19 @@ Review concrete costs and benefits, not module size or a preferred refactoring.
   ownership, and failure semantics without prescribing finalized signatures, a
   mandatory file tree, or a full migration plan.
 - Formulate the **Decision Packet & Top-3 Review Summary**:
-  ```text
-  [Phase Compass]   [Code Structure Review: ⏳ Findings Ready] ➔ [Software Design: ⏸ Pending]
-  [Decision Tension] Core architectural trade-off (e.g. migration cost vs. caller coupling)
-  [Top-3 Leverage]   1. <Path:Line> - High caller burden (<demonstrated scenario cost>)
-                     2. <Path:Line> - Leaked technical mechanism (<demonstrated scenario cost>)
-                     3. <Path:Line> - Scattered invariant ownership (<demonstrated scenario cost>)
-  [Best ROI Path]    <1-sentence direction with highest benefit/risk ratio>
-  [Bounded Choices]  [1] Hand off to software-design with best ROI path (in-session)
-                     [2] Drill down in chat (inspect full evidence & secondary findings)
-                     [3] Retain current structure as-is or persist review report to docs/ on demand
-  ```
+  > **Phase:** **Review ⏳** ➔ Design ⏸
+  >
+  > **Tension:** <Core architectural trade-off (e.g. migration cost vs. caller coupling)>
+  > **Recommend:** <1-sentence best ROI direction with highest benefit/risk ratio>
+  > **Top-3 Leverage:**
+  > 1. `<Path:Line>` — High caller burden (<demonstrated scenario cost>)
+  > 2. `<Path:Line>` — Leaked technical mechanism (<demonstrated scenario cost>)
+  > 3. `<Path:Line>` — Scattered invariant ownership (<demonstrated scenario cost>)
+  >
+  > **Next:**
+  > 1. Hand off to `software-design` with best ROI path (in-session)
+  > 2. Drill down in chat (inspect full evidence & secondary findings)
+  > 3. Retain current structure as-is or persist review report to `docs/` on demand
 - *Intermediate deliverable:* Decision Packet with Top-3 Review Summary, ranked findings with improvement directions,
   trade-offs, and verification needs.
 - *Stopping condition:* Priorities and directions are grounded in evidence,
