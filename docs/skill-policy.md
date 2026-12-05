@@ -1,31 +1,39 @@
 # Skill Authoring Policy
 
-Organize skill body content around executable behavioral constraints: establish
-contracts upfront, guide decisions with principles, structure actions with
-workflows, and verify observable outcomes.
+Organize every skill around **human-agent decision division** so developers
+control consequential boundaries without drowning in process ceremony or
+narrative prose.
 
-## Body Structure: Contract - Principles - Workflow - Verification
+## Skill Archetypes
 
-| Section | Role | Key Content |
-| --- | --- | --- |
-| **Contract** | Boundaries & Gates | Required inputs, non-goals (what to refuse), handoff targets, and mandatory approval gates where the agent must stop. |
-| **Principles** | Decision Rules | Domain invariants and orthogonal trade-offs, reinforced with matched Good / Avoid examples. |
-| **Workflow** | Action & Artifacts | Sequenced steps (only when order matters), intermediate deliverables, and explicit stopping conditions. |
-| **Verification** | Definition of Done | Observable evidence, concrete validation criteria, and delivery format constraints. |
+Choose the archetype that matches how humans and agents share decisions; never
+force one rigid template onto all skills.
 
-Cross-cutting policy skills without a staged execution flow may omit
-inapplicable sections (such as **Workflow**) and non-applicable contract clauses
-rather than padding them.
+| Archetype | Skills | Interaction Model | Default Output Protocol |
+| --- | --- | --- | --- |
+| **1. Deliberative Gate** | `minimal-domain-modeling`, `code-structure-review`, `software-design`, `ui-design` | Agent frames trade-offs and recommends a stance; human decides before downstream work. | **Decision Card** (<= 15 lines): Verdict, Guarded Contract/Impact, Alternative/Options, `Next [1]/[2]/[3]`. |
+| **2. Guardrail Loop** | `implement` (includes TDD execution mode) | Align once on placement/backlog; execute autonomously in silence; interrupt **only** on tripwires. | **Single-line progress** (`[1/3] ✓ ...`); **Tripwire Card** only on drift, missing seam, or test tampering. |
+| **3. Distill & Act** | `semantic-diff`, `documentation-management` | Extract verified facts from diffs or docs; present ready-to-run artifacts and bounded actions. | **Artifact-First Card**: Ready artifact (commit/sync list), Top-3 risks, `Next [1]/[2]/[3]`. |
+| **4. Meta-Policy** | `communication-policy` | Cross-cutting output rules; no standalone workflow or approval gates. | **Output Checklist & Format Routing** (loaded via `AGENTS.md`). |
 
-## Writing rules
+## Standard SKILL.md Skeleton (Target: 70–100 Lines)
 
-- **Invariants and gates over procedures**: Guide decisions with boundaries, invariants, and explicit approval gates. Use ordered steps only when sequence strictly matters.
-- **Decision-ready gates & Decision Packet Protocol**: When triggering an approval gate or resolving blocking ambiguity, stop with a compact **Decision Packet** (< 15 lines): state the phase status (**Phase**), core conflict (**Tension**), opinionated recommendation with rationale (**Recommend**), impact boundary (**Boundary**: public seams, `[INV-xx]`), and bounded choices (**Next**: `1.` Accept & proceed, `2.` Drill down in chat, `3.` Adjust or persist on demand).
-- **Consequence tiers (consequential vs autonomous)**: Elevate only consequential decisions (business invariants, public seams, module boundaries, breaking changes, external dependencies). Keep mechanical execution (private helpers, local refactoring, internal syntax, test fixtures) autonomous without unnecessary interruptions.
-- **Two-tier on-demand disclosure**: Maintain an in-session lightweight default without polluting the repository with unsolicited files. Offer details in two tiers: Tier 1 (drill-down walkthroughs or scenario proofs inside chat on demand), Tier 2 (persist full specifications or handoffs to files only upon explicit user request).
-- **Rule of top-3 leverage**: When reporting diagnoses, reviews, or candidate findings, rank by cost/benefit and surface at most the top 3 high-leverage issues as primary decision items; fold secondary findings into on-demand drill-downs to prevent analysis paralysis.
-- **Constructive redirection over bare refusal**: When refusing non-goals, explain the boundary, state current deliverable readiness, and provide the exact prompt or command to transition to the appropriate target skill.
-- **Traceable invariant lineage**: Tag business invariants and critical rules with durable identifiers (`[INV-01]`, `[RULE-01]`). Trace them continuously from domain modeling into software design seams, TDD test tiers, and implementation.
-- **Fair Good / Avoid contrasts**: Compare Good and Avoid under identical conditions and isolate the decisive difference.
-- **Core in main, detail lazy**: Keep essential permissions and boundaries in the main skill; offload infrequent details to references with explicit reading conditions.
-- **High signal density**: Omit filler and narrative. State each requirement once; every sentence must directly constrain a decision or verify an outcome.
+Keep main `SKILL.md` files compact and scannable. State each rule once.
+
+1. **Frontmatter (`name`, `description`)**: One-line trigger and outcome.
+2. **Output Protocol (Top-level)**: Show the exact card/progress format upfront so the agent anchors on the deliverable shape immediately.
+3. **Contract Table**: Compact 4-row table covering `Inputs`, `Refuse & Redirect`, `Handoff Targets`, and `Stop / Tripwire Gates` (plus the single delivery rule: in-session default, write to `docs/` only on request).
+4. **Decision Rules Matrix**: Replace prose paragraphs with `Context / Tension | Do (Good) | Avoid` rows.
+5. **Flow & Tripwires**: Minimal ordered steps (or autonomous loop + tripwire triggers).
+6. **Lazy References**: Condition-to-file table pointing to `references/`.
+
+## Writing & Interaction Rules
+
+- **Consequence filtering:** Elevate only consequential choices (business invariants `[INV-xx]`, public seams, module boundaries, breaking changes, test immutability). Execute local mechanics autonomously without asking.
+- **Seamless handoff on `[1]`:** When the user's original request already authorizes end-to-end delivery and they choose `[1] Approve & proceed`, transition directly to the next phase instead of making them copy-paste prompts. Stop cleanly only when the user requested review/design only.
+- **Two-tier on-demand disclosure:** Keep default responses <= 15 lines in-session with zero unsolicited disk files. Provide Tier 1 (scenario traces, edge cases) in chat on `[2]`, and Tier 2 (durable files under `docs/`) on `[3]` or explicit request.
+- **Rule of Top-3 leverage:** Never dump more than 3 primary findings or risks; fold secondary observations into Tier-1 drill-downs.
+- **Traceable invariant lineage:** Tag business rules (`[INV-xx]`, `[RULE-xx]`) and carry them from domain modeling into design seams, TDD assertions, semantic diffs, and docs.
+- **Graceful degradation for optional cross-skill refs:** Skills must remain usable if installed standalone; if an optional cross-skill reference is missing on disk, apply core principles and mark affected judgments provisional.
+- **High signal density:** Omit filler, narrative transitions, and duplicated delivery clauses across sections.
+

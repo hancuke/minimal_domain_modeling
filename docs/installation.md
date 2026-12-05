@@ -124,3 +124,5 @@ Compare the installed version and local changes before updating. Confirm that th
 The structure-review entry point is now `code-structure-review`, replacing `module-deepening` (previously `codebase-design`). When updating an older installation, first check local changes and confirm that the new entry point and shared references are available. Then remove the old entry point to avoid discovering multiple sets of automatic trigger rules. The former `references/deepening.md` is now `references/dependencies-and-verification.md`; update local custom references accordingly. No compatibility entry point is retained under the old name.
 
 The software-design entry point has been renamed from `implementation-design` to `software-design`. When updating, confirm that the new entry point and shared references are available before removing the old installation; do not retain both automatic entry points.
+
+Test-driven development (`tdd`) has been merged into `implement` (`skills/implement/references/tdd-loop.md`). When upgrading, install the updated `implement` skill and remove any standalone `tdd` skill directory to avoid duplicate execution triggers.

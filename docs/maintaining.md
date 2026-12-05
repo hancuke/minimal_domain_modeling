@@ -16,7 +16,8 @@ minimal_domain_modeling/
 |-- guide.md
 |-- docs/
 |   |-- installation.md
-|   `-- maintaining.md
+|   |-- maintaining.md
+|   `-- skill-policy.md
 `-- skills/
     |-- communication-policy/
     |   `-- SKILL.md
@@ -38,11 +39,11 @@ minimal_domain_modeling/
     |   `-- references/
     |       `-- state-and-transitions.md
     |-- implement/
-    |   `-- SKILL.md
-    |-- tdd/
     |   |-- SKILL.md
-    |   |-- mocking.md
-    |   `-- tests.md
+    |   `-- references/
+    |       |-- tdd-loop.md
+    |       |-- mocking.md
+    |       `-- tests.md
     |-- semantic-diff/
     |   |-- SKILL.md
     |   `-- scripts/
@@ -99,11 +100,10 @@ skills retain their specialized principles, examples, workflows, and delivery
 requirements without a mandatory reference to Communication Policy. The policy
 is not a required dependency for installing other skills independently.
 
-`tdd` serves as the test-first execution engine during implementation or defect
-reproduction. It enforces seam-based testing, physical red-to-green verification,
-and the Test Immutability Gate to prevent agent test-tampering. Its local
-`mocking.md` and `tests.md` provide dependency isolation strategies and
-multi-tier quality contract examples.
+`implement` is the unified execution entry point for coding, bug fixes, and
+test-first development. Its local `references/tdd-loop.md`, `references/mocking.md`,
+and `references/tests.md` provide the Red-Green-Refactor loop, dependency isolation
+strategies, and multi-tier quality contract examples when working test-first.
 
 ## Shared References
 
@@ -121,11 +121,14 @@ Depth is one evaluation dimension, not an overriding priority over responsibilit
 cohesion, independent change, or migration cost.
 
 Keep the reference paths in `software-design/SKILL.md` valid when distributing
-skills together. When an approved design needs implementation, hand off the
-existing plan to `implement` without generating duplicate documentation.
-`implement` does not itself depend on other skills' reference files; redesign
-returns to `software-design`. Report missing required skills or references
-explicitly and never claim an unperformed workflow is complete.
+skills together; if `code-structure-review` is not installed alongside
+`software-design`, `software-design` degrades gracefully using its built-in
+core rules and marks affected judgments provisional. When an approved design
+needs implementation, hand off the existing plan to `implement` without
+generating duplicate documentation. `implement` does not depend on other
+skills' reference files; redesign returns to `software-design`. Report missing
+required skills or references explicitly and never claim an unperformed
+workflow is complete.
 
 ## Authoring Sources
 

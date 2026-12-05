@@ -2,7 +2,7 @@
 
 Mock only at **true system boundaries**. Mocking internal modules couples tests to implementation details and creates brittle test suites that break during refactoring.
 
-Consult [dependencies-and-verification.md](../code-structure-review/references/dependencies-and-verification.md) for shared dependency definitions.
+Consult [dependencies-and-verification.md](../../code-structure-review/references/dependencies-and-verification.md) for shared dependency definitions (optional if installed standalone).
 
 ---
 

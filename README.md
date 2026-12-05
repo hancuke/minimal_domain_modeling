@@ -26,26 +26,28 @@ unnecessary modeling.
 This repository provides portable Agent Skills for that work, from clarifying
 business meaning to designing software and implementing agreed changes.
 
-## Choose a Skill
+## Choose by Decision Bottleneck
 
-| Your Need | Skill |
-| --- | --- |
-| Clarify business meaning and rules | [minimal-domain-modeling](skills/minimal-domain-modeling/SKILL.md) |
-| Assess whether existing code structure needs improvement | [code-structure-review](skills/code-structure-review/SKILL.md) |
-| Decide software boundaries and contracts | [software-design](skills/software-design/SKILL.md) |
-| Implement an agreed change | [implement](skills/implement/SKILL.md) |
-| Drive implementation test-first via red-green-refactor loops | [tdd](skills/tdd/SKILL.md) |
-| Distill code diffs into semantic shifts and commit messages | [semantic-diff](skills/semantic-diff/SKILL.md) |
-| Design UI layouts, compare options, and specify interactions | [ui-design](skills/ui-design/SKILL.md) |
-| Organize docs, sync outdated docs, and manage handoffs | [documentation-management](skills/documentation-management/SKILL.md) |
-| Make outputs clearer and more useful for decisions | [communication-policy](skills/communication-policy/SKILL.md) |
+Pick the entry point matching your current decision bottleneck—not a rigid pipeline.
+Local changes with clear behavior and established contracts go straight to `implement`.
 
-Choose by need, not as a fixed pipeline. Local changes with clear behavior and
-established contracts can go directly to `implement`.
+| Stage | Your Bottleneck / Question | Skill | Interaction Mode |
+| --- | --- | --- | --- |
+| **1. Clarify** | Business rules, concepts, or `[INV-xx]` invariants are fuzzy or conflicting | [minimal-domain-modeling](skills/minimal-domain-modeling/SKILL.md) | **Gate:** Stops with a Decision Card |
+| **2. Diagnose** | Existing code feels tangled—is refactoring worth the migration cost? | [code-structure-review](skills/code-structure-review/SKILL.md) | **Gate:** Stops with Top-3 ROI Card |
+| **2. Design** | Need clean module boundaries, minimal public seams, and failure contracts | [software-design](skills/software-design/SKILL.md) | **Gate:** Stops with Seam Decision Card |
+| **2. UI** | Need comparable UI layout options, hierarchy, and interaction states | [ui-design](skills/ui-design/SKILL.md) | **Gate:** Stops with Layout Options Card |
+| **3. Build** | Contracts are clear—write code and tests (supports TDD red-green-refactor) | [implement](skills/implement/SKILL.md) | **Autonomous:** Single-line progress; interrupts only on drift/test tripwires |
+| **4. Ship** | Distill code diffs into semantic shifts, risks, and commit messages | [semantic-diff](skills/semantic-diff/SKILL.md) | **Artifact:** Commit draft + Top-3 risks |
+| **4. Sync** | Keep project docs aligned with code, or close out temporary handoffs | [documentation-management](skills/documentation-management/SKILL.md) | **Artifact / Gate:** Sync list; stops on conflicts |
+
+*Background policy:* [communication-policy](skills/communication-policy/SKILL.md)
+is designed to be mounted once in `AGENTS.md` (see [installation guide](docs/installation.md))
+rather than invoked manually per task.
 
 When the goal or consequential design decisions are unresolved, clarify them
-before implementation. Software designs require explicit approval before code
-changes; design and review requests alone do not authorize implementation.
+before implementation. Design and review requests alone do not authorize code
+changes.
 
 ## Get Started
 
