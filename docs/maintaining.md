@@ -39,6 +39,8 @@ minimal_domain_modeling/
     |       `-- state-and-transitions.md
     |-- implement/
     |   `-- SKILL.md
+    |-- documentation-management/
+    |   `-- SKILL.md
     `-- ui-design/
         |-- SKILL.md
         `-- references/
