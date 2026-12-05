@@ -32,12 +32,15 @@ Hand off implementation only when requested and approved.
     clarification or hand off to `minimal-domain-modeling`. Do not proceed with
     unverified assumptions.
   - **Design approval gate:** Before editing code or starting implementation,
-    present the **10-Second Cognitive Summary Card** and stop for explicit user
-    approval via actionable choices (`[1] Approve & proceed to implement/tdd`,
-    `[2] Adjust interfaces or seams`, `[3] Contrast against simpler baseline`). A
-    code-change or design-document request alone is not design approval. Implement
-    only when both approval and an implementation request are present. Renew
-    approval for material changes to approved structure, interfaces, or behavior.
+    present the **Decision Packet** and stop for explicit user approval via
+    bounded choices (`[1] Approve & proceed to implement/tdd (in-session)`,
+    `[2] Drill down in chat (inspect failure recovery & alternative baselines)`,
+    `[3] Adjust seams or persist design to docs/ on demand`). Implement only when
+    both approval and an implementation request are present.
+    *Consequence filtering:* Autonomous local implementation details (internal helper
+    functions, local loops, test setups) do not require design approval re-checks. Only
+    consequential changes to public contracts, responsibility boundaries, dependency
+    direction, or failure semantics trigger renewed approval.
 
 ## Principles
 
@@ -107,16 +110,17 @@ Hand off implementation only when requested and approved.
 - Show directory and key file layout when requested, when preparing cross-session
   handoff, or when physical placement clarifies a boundary (leaving internal details
   to `implement`).
-- Formulate the **10-Second Cognitive Summary Card**:
+- Formulate the **Decision Packet & 10-Second Summary**:
   ```text
-  [Phase Compass] [Domain Model: ✅ Confirmed] ➔ [Software Design: ⏳ Gate Review] ➔ [Implement/TDD: ⏸ Pending]
-  [Core Responsibility] <1-sentence core responsibility and boundary definition>
-  [Public Seam(s)]       `<entryPointMethod(args)>` protecting upstream `[INV-xx]`
-  [Dependency Flow]      `<Caller> ➔ <Business Module> ➔ <Technical Port/Store>` (unidirectional)
-  [Invariant Lineage]    Maps `[INV-01]` ➔ `methodA()`, `[INV-02]` ➔ `DomainErrorX`
-  [Action Choices]       [1] Approve & proceed to implement/tdd | [2] Adjust interface/seams | [3] Compare simpler baseline
+  [Phase Compass]   [Domain Model: ✅ Confirmed] ➔ [Software Design: ⏳ Gate Review] ➔ [Implement/TDD: ⏸ Pending]
+  [Decision Tension] <1-sentence core structural trade-off or placement conflict>
+  [Default Stance]   <Recommended seam/module layout + single decisive rationale>
+  [Impact Boundary]  Public Seam `<method(args)>` protecting `[INV-xx]`; unidirectional `<Caller> ➔ <Module> ➔ <Store>`
+  [Bounded Choices]  [1] Approve & proceed to implement/tdd (in-session)
+                     [2] Drill down in chat (inspect failure scenarios & alternative comparison)
+                     [3] Adjust seams or persist design to docs/ on demand
   ```
-- *Intermediate deliverable:* 10-Second Cognitive Summary Card, structural model with component responsibilities,
+- *Intermediate deliverable:* Decision Packet, structural model with component responsibilities,
   dependency directions, state/effect owners, and minimal caller interfaces.
 - *Stopping condition:* Target structure supports all required scenarios; ownership
   of rules and effects is unambiguous; public business entry points and internal
@@ -158,15 +162,8 @@ Do not consider design complete until all criteria below are satisfied.
   business questions are resolved.
 
 ### Delivery constraints
-- **In-session design (default):** Present the target structure, minimal interfaces,
-  key trade-offs, and migration needs concisely in the response. Honor specific scope
-  constraints (e.g., "only key interfaces"). Do not create or edit files unless explicitly requested.
-- **Cross-session implementation document (on request):** When a durable handoff or
-  document is requested, create or update a single canonical document containing: goal,
-  scope, non-goals, confirmed business rules, code paths/integration points, target directory
-  and file responsibilities, key interfaces with failure semantics, trade-offs/rationale,
-  migration/verification steps, and explicit approval status. Do not mark an incomplete or
-  unapproved design ready for independent implementation.
+- **In-session design default (clean workspace):** Present the Decision Packet and minimal interfaces directly in the conversation. Honor specific scope constraints. Do not create or edit files on disk unless explicitly requested.
+- **On-demand durable document:** Only when explicitly requested by the user or chosen via `[3] Persist on demand`, create or update a single canonical handoff document (e.g. under `docs/handoffs/<task>.md`). Exclude ephemeral logs or speculative expansions.
 - Stop for user review after presenting the design. Do not begin code modification or
   invoke `implement` until explicit user approval is granted.
 

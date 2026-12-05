@@ -43,6 +43,10 @@ minimal_domain_modeling/
     |   |-- SKILL.md
     |   |-- mocking.md
     |   `-- tests.md
+    |-- semantic-diff/
+    |   |-- SKILL.md
+    |   `-- scripts/
+    |       `-- analyze_diff.py
     |-- documentation-management/
     |   `-- SKILL.md
     `-- ui-design/

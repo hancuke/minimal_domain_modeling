@@ -24,10 +24,11 @@ Review concrete costs and benefits, not module size or a preferred refactoring.
   code changes to `implement`. Hand off missing or contradictory business rules
   to `minimal-domain-modeling`.
 - **Mandatory approval gates (must stop):**
-  - **Review-only handoff gate:** Stop after presenting ranked findings and the
-    **10-Second Review Summary Card**. Present a Decision-Ready Gate with actionable
-    choices (`[1] Hand off to software-design to formalize target design`,
-    `[2] Drill down into specific finding evidence`, `[3] Retain current structure as-is`).
+  - **Review-only handoff gate:** Stop after presenting the **Top-3 Review Decision Packet**.
+    Present a Decision-Ready Gate with bounded choices:
+    `[1] Hand off to software-design with top ROI path (in-session)` |
+    `[2] Drill down in chat (inspect full evidence, caller interactions, and secondary findings)` |
+    `[3] Retain current structure as-is or persist review report to docs/ on demand`.
     Even when implementation is also requested, resolve candidate choices and hand off
     to `software-design` without modifying code or bypassing its design approval gate.
   - **Blocking unknowns gate:** When missing code, context, or business
@@ -36,6 +37,12 @@ Review concrete costs and benefits, not module size or a preferred refactoring.
 
 ## Principles
 
+- **Top-3 leverage (anti-analysis-paralysis):** Surface at most the top three
+  highest-ROI or critical-risk structural findings in the primary review output.
+  Minor stylistic friction, local helper cleanups, and low-consequence smells must
+  not dilute the main decision points; fold them into on-demand secondary drill-downs.
+  - **Good:** Focus review on 1 leaked transaction orchestrator and 1 cross-boundary god object; leave local method refactorings to autonomous implementation.
+  - **Avoid:** Overwhelm the user with an undifferentiated list of 12 minor observations across 8 files.
 - **Scenario-grounded evidence:** Use caller interactions, failure handling, or
   change scenarios to demonstrate structural costs and choose the improvement
   direction. File length, similar syntax, or a preference for deeper modules
@@ -120,20 +127,25 @@ Review concrete costs and benefits, not module size or a preferred refactoring.
 ### 3. Prioritize findings and frame directions
 - Rank findings by benefit, risk, and change cost, including whether retaining
   the current structure is preferable.
+- Enforce the **Rule of Top-3 Leverage**: select the top 1–3 findings that offer
+  the highest return on refactoring investment or eliminate critical architectural risk.
+  Reserve secondary observations for on-demand drill-down.
 - Frame credible improvement directions and changes to caller obligations,
   ownership, and failure semantics without prescribing finalized signatures, a
   mandatory file tree, or a full migration plan.
-- Sketch a representative caller interaction only when it clarifies a trade-off.
-- Formulate the **10-Second Review Summary Card**:
+- Formulate the **Decision Packet & Top-3 Review Summary**:
   ```text
-  [Phase Compass] [Code Structure Review: ⏳ Findings Ready] ➔ [Software Design: ⏸ Pending]
-  [Top Costs/Smells] 1. <Path:Line> - High caller burden (<demonstrated scenario cost>)
+  [Phase Compass]   [Code Structure Review: ⏳ Findings Ready] ➔ [Software Design: ⏸ Pending]
+  [Decision Tension] Core architectural trade-off (e.g. migration cost vs. caller coupling)
+  [Top-3 Leverage]   1. <Path:Line> - High caller burden (<demonstrated scenario cost>)
                      2. <Path:Line> - Leaked technical mechanism (<demonstrated scenario cost>)
                      3. <Path:Line> - Scattered invariant ownership (<demonstrated scenario cost>)
   [Best ROI Path]    <1-sentence direction with highest benefit/risk ratio>
-  [Action Choices]   [1] Hand off to software-design to formalize target design | [2] Drill into specific finding | [3] Retain current structure
+  [Bounded Choices]  [1] Hand off to software-design with best ROI path (in-session)
+                     [2] Drill down in chat (inspect full evidence & secondary findings)
+                     [3] Retain current structure as-is or persist review report to docs/ on demand
   ```
-- *Intermediate deliverable:* 10-Second Review Summary Card, ranked findings with improvement directions,
+- *Intermediate deliverable:* Decision Packet with Top-3 Review Summary, ranked findings with improvement directions,
   trade-offs, and verification needs.
 - *Stopping condition:* Priorities and directions are grounded in evidence,
   major costs and verification needs are explicit, and out-of-scope design or
@@ -162,13 +174,9 @@ Do not consider the review complete until all criteria below are satisfied.
   redesign is chosen.
 
 ### Delivery constraints
-- For each ranked finding, include:
-  1. Code locations and a concrete caller or change scenario.
-  2. The structural problem and who currently bears its knowledge or change cost.
-  3. Whether a change is worthwhile and credible improvement directions.
-  4. Changes to caller obligations and ownership (conditions, outcomes, failure
-     semantics).
-  5. Major costs and verification needs.
+- **In-session default (clean workspace):** Present the Decision Packet directly in the conversation. Do not generate unsolicited review report files on disk.
+- **On-demand durable document:** Only create or update a review document on disk (e.g. under `docs/` or `.tmp/`) if explicitly requested by the user.
+- For presented findings, include code locations, demonstrated cost scenarios, worthwhile assessment, caller obligation shifts, and verification needs.
 - State inspection limits, important exclusions, and any missing code or
   unreadable references; keep affected claims explicitly provisional.
 - Stop after delivering the assessment; do not proceed to target design or code

@@ -34,11 +34,15 @@ design boundaries.
     design. Provide constructive redirection to `software-design`.
   - **Design drift gate:** Stop the affected work if repository drift, missing
     decisions, or implementation discoveries require material changes to
-    approved boundaries, public contracts, dependency direction, or failure
-    semantics. Present a Decision-Ready Gate: isolate the specific discrepancy
-    against approved contracts or invariants (`[INV-xx]`), state the recommended
-    resolution, and offer action choices (`[1] Return to software-design with drift delta`,
-    `[2] Revert local implementation divergence`, `[3] Clarify specific assumption`).
+    approved boundaries, public contracts, dependency direction, failure
+    semantics, or invariants (`[INV-xx]`). Present a Decision Packet: isolate the
+    consequential discrepancy, state the recommended resolution, and offer bounded choices
+    (`[1] Return to software-design with drift delta`, `[2] Revert local divergence`,
+    `[3] Clarify specific assumption in chat`).
+    *Autonomous scope:* Internal implementation details (private helper signatures,
+    local loops, formatting, test fixtures) are strictly autonomous and must never
+    trigger drift gates.
+- **Missing dependencies:** Report any missing required skills or references and
 - **Missing dependencies:** Report any missing required skills or references and
   the affected work explicitly; never claim their workflows have been applied.
 

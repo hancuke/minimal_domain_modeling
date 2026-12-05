@@ -28,10 +28,12 @@ specification.
     cardinality (e.g., 3 items vs. 300 items), or business constraints would
     materially change the layout structure, stop and clarify before proposing
     options. Mark non-blocking assumptions explicitly as provisional.
-  - **Option selection gate:** After presenting structurally distinct layout
-    options, trade-offs, and a recommendation, stop and wait for the user to
-    select, combine, or adjust an option before writing a detailed UI
-    specification.
+  - **Option selection gate:** Present the **UI Decision Packet** (Phase Compass,
+    layout tension, default recommendation with rationale, ASCII comparison, and bounded choices):
+    `[1] Accept recommended layout & generate implementation spec (in-session)` |
+    `[2] Drill down in chat (inspect edge-case states, responsive degradation, and keyboard flows)` |
+    `[3] Select alternative option or persist UI spec to docs/ on demand`. Stop and wait
+    for user selection before generating full specifications or editing code.
 
 ## Principles
 
@@ -134,6 +136,8 @@ are satisfied.
   data contracts remain intact; provisional assumptions are explicitly marked.
 
 ### Delivery constraints
+- **In-session default (clean workspace):** Present options and refined specs directly in the conversation. Do not create or edit files on disk unless explicitly requested by the user.
+- **On-demand durable spec:** Only create or update a UI specification file (e.g. under `docs/`) when explicitly requested by the user.
 - Present options using compact ASCII wireframes plus a structured comparison
   table (`Option` / `Optimizes for` / `Trade-off` / `Best when`) and a
   recommended choice.

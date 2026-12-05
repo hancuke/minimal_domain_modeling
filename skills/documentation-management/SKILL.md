@@ -26,13 +26,18 @@ authoritative fact in one place with clear ownership and exit criteria.
   documentation to `implement`.
 - **Mandatory approval gates (must stop):**
   - **Conflict gate:** When code, requirements, and design contradict each
-    other, or when a change involves unconfirmed business rules, stop writing
-    and report the conflict with evidence for user resolution.
+    other, or when a change involves unconfirmed business rules, stop and present
+    a **Decision Packet**: state the conflict tension, cite code/doc evidence,
+    provide an opinionated recommendation (e.g. prioritize confirmed requirement over code drift),
+    and offer bounded choices (`[1] Accept recommendation & update doc/code`,
+    `[2] Drill down in chat on conflicting evidence`, `[3] Escalate to minimal-domain-modeling`).
   - **Structural change gate:** Before moving, archiving, deleting files, or
-    reorganizing top-level directories (`Organize`), present the migration plan
-    and wait for confirmation.
-  - **Audit remediation gate:** `Audit` is read-only by default; obtain explicit
-    approval before applying bulk fixes or deletions.
+    reorganizing top-level directories (`Organize`), present a Decision Packet with
+    the proposed file migration plan, risk impact, and bounded choices before applying changes.
+  - **Audit remediation gate:** `Audit` is read-only by default. Present the Top-3
+    prioritized findings with recommended actions and bounded choices (`[1] Apply top-3 fixes`,
+    `[2] Drill down in chat into full inventory`, `[3] Defer action`). Obtain explicit
+    approval before applying bulk fixes, migrations, or deletions.
 
 ## Document Taxonomy and Layout
 

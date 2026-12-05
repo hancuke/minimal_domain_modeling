@@ -39,8 +39,9 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
 - **Mandatory approval gates (must stop):**
   - **Seam & Protection Gate:** Before writing any test, establish a concise
     **Slice Backlog** (3–5 vertical slices, business intent only) and present a
-    **10-Second Cognitive Summary** (Seam, Protection Tier, Given-When-Then) for the
-    immediate slice. Confirm unestablished seams or ambiguous tiers with the user.
+    **Decision Packet** (Phase Compass, Slice Backlog, Seam, Protection Tier, and Given-When-Then
+    scenario). Provide bounded choices (`[1] Approve & execute slice loop`, `[2] Adjust seam or scenario in chat`,
+    `[3] Reorder slices`). Confirm unestablished seams or ambiguous tiers with the user before proceeding.
   - **Real-Red Verification Gate:** After writing a failing test, physically
     execute the test runner. Verify **Semantic Red** over mere structural failure:
     the failure message must be an assertion failure or handled domain exception
@@ -49,8 +50,8 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
   - **Test Immutability Gate:** Once a test is confirmed red and execution
     advances to implementation, the test code is frozen. The agent must never
     alter assertions, loosen thresholds, or skip tests to make the implementation
-    pass. If a test flaw is discovered, stop and explain the exact flaw to the
-    user before requesting permission to modify the test.
+    pass. If a test flaw is discovered, stop and present a Decision Packet explaining
+    the exact flaw, recommended fix, and bounded choices before altering the test.
 
 ## Principles
 
@@ -111,16 +112,21 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
   isolate external networks or storage only; do not mock internal components.
 - State the protection tier (Business Invariant, System Property, or
   Implementation Constraint).
-- Present the **10-Second Cognitive Summary Card**:
+- Present the **Decision Packet & Slice Summary**:
   ```text
-  [Contract Tier] Tier 1: Business Invariant (e.g. Order cannot be paid twice)
-  [Public Seam]   `payOrder(orderId, payment)`
-  [Scenario]
-    - Given: An order already in 'paid' status
-    - When:  `payOrder` is invoked again with valid payment
-    - Then:  Rejects with `OrderAlreadyPaidError`; payment balance unchanged
+  [Phase Compass]  [Implement: ⏳ TDD Loop] ➔ Slice 1/3
+  [Slice Backlog]  1. [ ] Empty cart checkout rejected (Current)
+                   2. [ ] Single item checkout confirmed
+                   3. [ ] Order already paid error [INV-01]
+  [Public Seam]    `payOrder(orderId, payment)` protecting Tier 1 [INV-01]
+  [Given-When-Then]- Given: An order in 'paid' status
+                   - When:  `payOrder` is called again
+                   - Then:  Throws `OrderAlreadyPaidError`; no new transaction
+  [Bounded Choices][1] Approve & run Red ➔ Green ➔ Refactor loop
+                   [2] Drill down in chat (adjust Given-When-Then or seam)
+                   [3] Reorder slice backlog
   ```
-- *Intermediate deliverable:* Updated Slice Backlog, Cognitive Summary Card, declared seam.
+- *Intermediate deliverable:* Decision Packet with Slice Backlog and declared seam.
 - *Stopping condition:* The seam and protection goal are unambiguous; the
   Seam & Protection Gate is satisfied.
 

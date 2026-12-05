@@ -29,11 +29,13 @@ matter more than concept count.
     stop and present a Decision-Ready Gate: isolate the blocking contradiction from
     minor assumptions, provide a recommended resolution with business rationale, and
     offer explicit action choices (`[1] Accept recommendation`, `[2] Select alternative`,
-    `[3] Specify custom rule`). Do not invent unconfirmed business rules silently.
-  - **Model confirmation gate:** Before finalizing a durable model artifact or handing
-    off to design, present the **10-Second Cognitive Summary Card** and stop for
-    explicit user confirmation via actionable choices (`[1] Approve & hand off to software-design`,
-    `[2] Adjust concepts or invariants`, `[3] Inspect detailed scenario walkthroughs`).
+    `[3] Specify custom rule`). Non-blocking minor assumptions are assigned sensible defaults
+    and highlighted in the summary rather than blocking progress. Do not invent unconfirmed business rules silently.
+  - **Model confirmation gate:** Before handing off to design, present the Decision Packet
+    and stop for explicit user confirmation via bounded choices:
+    `[1] Approve & hand off to software-design (in-session)` |
+    `[2] Drill down in chat (inspect scenario walkthroughs and transition tables)` |
+    `[3] Adjust model or persist to docs/ on demand`. Do not create or edit files unless explicitly requested.
 
 ## Principles
 
@@ -87,16 +89,17 @@ the steps affected by the change.
 - Model lifecycles (creation, triggers, allowed and rejected transitions, terminal states).
 - Define collaboration sequences: initiating action, participants, decisions, and resulting facts.
 - When business facts, decisions, history, or commitments must remain available over time, read [Business facts and retention obligations](references/information-and-retention.md).
-- Formulate the **10-Second Cognitive Summary Card**:
+- Formulate the **Decision Packet & 10-Second Summary**:
   ```text
-  [Phase Compass] [Domain Model: ⏳ Gate Review] ➔ [Software Design: ⏸ Pending] ➔ [TDD/Implement: ⏸ Pending]
-  [Core Problem]  <1-sentence statement of essential business tension>
-  [Key Concepts]  ConceptA (role), ConceptB (role), ConceptC (role)
-  [Invariants]    [INV-01] <Rule description>, [INV-02] <Rule description>
-  [Handoff Seam]  Ready for software-design to derive component boundaries and interfaces
-  [Action Choices] [1] Approve & hand off to software-design | [2] Adjust rules/concepts | [3] Inspect scenario traces
+  [Phase Compass]   [Domain Model: ⏳ Gate Review] ➔ [Software Design: ⏸ Pending] ➔ [TDD/Implement: ⏸ Pending]
+  [Decision Tension] <1-sentence statement of essential business tension or boundary choice>
+  [Default Stance]   <Recommended concept boundaries and rule ownership + core reason>
+  [Key Invariants]   [INV-01] <Rule description>, [INV-02] <Rule description>
+  [Bounded Choices]  [1] Approve & hand off to software-design (in-session)
+                     [2] Drill down in chat (inspect scenario traces / state matrix)
+                     [3] Adjust model or persist to docs/ on demand
   ```
-- *Intermediate deliverable:* 10-Second Cognitive Summary Card, lifecycle state transitions, and collaboration flows with explicit ownership.
+- *Intermediate deliverable:* Decision Packet with 10-Second Summary, candidate concept catalog, and tagged invariants.
 - *Stopping condition:* Every business rule has an owner; cross-concept collaborations and retention commitments have explicit participants.
 
 ## Verification
@@ -113,7 +116,6 @@ Do not consider modeling complete until all criteria below are satisfied.
 - **Zero unconfirmed assumptions:** No provisional assumptions or default behaviors are presented as confirmed domain facts.
 
 ### Delivery constraints
-- Use the four-section [Model template](assets/model-template.md) for full model documents.
-- Present an integrated model of the business scope, not a change proposal or implementation plan. Update existing models in place.
-- For focused reviews without a document request, provide compact findings directly in the response.
-- Exclude task-specific scaffolding, scenario test logs, and technical implementation details from the model document.
+- **In-session default (clean workspace):** Present the Decision Packet and summary directly in the conversation. Do not create or edit files on disk unless explicitly requested by the user.
+- **On-demand durable document:** When explicitly requested or when choosing to persist on demand, use the four-section [Model template](assets/model-template.md) to create or update the durable model document in place.
+- Exclude ephemeral scenario test logs, execution scaffolding, and technical implementation details from any durable model document.
