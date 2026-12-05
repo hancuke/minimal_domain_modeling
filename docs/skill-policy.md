@@ -11,7 +11,8 @@ force one rigid template onto all skills.
 
 | Archetype | Skills | Interaction Model | Default Output Protocol |
 | --- | --- | --- | --- |
-| **1. Deliberative Gate** | `minimal-domain-modeling`, `code-structure-review`, `software-design`, `ui-design` | Agent frames trade-offs and recommends a stance; human decides before downstream work. | **Decision Card** (<= 15 lines): Verdict, Guarded Contract/Impact, Alternative/Options, `Next [1]/[2]/[3]`. |
+| **1. Deliberative Gate** | `minimal-domain-modeling`, `code-structure-review`, `software-design` | Agent frames trade-offs and recommends a stance; human decides before downstream work. | **Decision Card** (<= 15 lines): Verdict, Guarded Contract/Impact, Alternative/Options, `Next [1]/[2]/[3]`. |
+| **2. Design Studio** | `ui-design` | Senior-designer lead: diagnose/subtract first, take an opinionated structural + aesthetic stance, and calibrate via visual preview. | **Opinionated Proposal & Prototype Critique**: Top-3 diagnosis or stance + 1 contrast, followed by lightweight preview rounds. |
 | **2. Guardrail Loop** | `implement` (includes TDD execution mode) | Align once on placement/backlog; execute autonomously in silence; interrupt **only** on tripwires. | **Single-line progress** (`[1/3] ✓ ...`); **Tripwire Card** only on drift, missing seam, or test tampering. |
 | **3. Distill & Act** | `semantic-diff`, `documentation-management` | Extract verified facts from diffs or docs; present ready-to-run artifacts and bounded actions. | **Artifact-First Card**: Ready artifact (commit/sync list), Top-3 risks, `Next [1]/[2]/[3]`. |
 | **4. Meta-Policy** | `communication-policy` | Cross-cutting output rules; no standalone workflow or approval gates. | **Output Checklist & Format Routing** (loaded via `AGENTS.md`). |

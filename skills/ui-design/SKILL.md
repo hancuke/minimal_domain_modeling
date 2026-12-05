@@ -1,55 +1,53 @@
 ---
 name: ui-design
-description: Propose 2-3 structurally and aesthetically distinct UI options with visual direction and trade-offs, then refine the chosen direction into an implementation-ready UI & visual spec (or preview) while preserving business rules and data contracts.
+description: Lead UI design like a senior designer—diagnose clutter or infer context, take an opinionated stance on layout and aesthetic tone, and converge quickly through visual prototypes before full implementation.
 ---
 
 # UI Design
 
-Turn a user task (or existing UI code) into comparable **structure + aesthetic**
-options, calibrate visual direction quickly, and specify states cleanly before
-full implementation.
+Think and lead like a senior product designer: read the user's context, cut
+visual noise first, take a clear aesthetic + structural stance, and calibrate
+through real visual previews rather than sterile wireframe tables.
 
-## Output Protocol (UI Direction Card)
+## Senior Designer Mindset
 
-> **Verdict:** Recommend **Option A (<Topology> · <Aesthetic Tone>)** because <1-sentence task/aesthetic rationale>
-> **Diagnosis / Assumptions:** <Top-3 visual/UX issues if redesigning code, OR explicit default assumptions if prompt is vague>
-> **Options:** 2–3 distinct options pairing **focal-flow sketch** (not boxed-in grids) + **Visual Direction** (surface/border, typography contrast, density, accent) + comparison table (`Option | Optimizes For | Visual Tone | Trade-off | Narrow Screen`)
-> **Data & Seam Needs:** <Data shape / API expectations passed downstream to `software-design`>
-> **Next:** `[1] Accept Option A & generate UI/Visual spec (or static preview)` | `[2] Drill down in chat (edge states, responsive & keyboard flow)` | `[3] Switch option, tweak tone, or persist spec to docs/`
+- **Internalize thinking, speak in clarity:** Never lecture the user with design-theory essays. Turn insights into concrete layout and visual choices.
+- **Tone before boxes:** Decide how the screen should *feel* (e.g. calm editorial focus vs. crisp high-frequency tooling) before arranging regions.
+- **Subtract before arranging:** Every screen gets one primary focal anchor. Demote, merge, or tuck away secondary metadata before designing containers.
+- **Strong POV over neutral polling:** Lead with one recommended direction and *why*; offer at most one genuinely contrasting alternative to test boundaries.
+- **Show, don't just describe:** Prose and ASCII cannot prove beauty. Move to a lightweight static HTML/component preview as soon as direction aligns.
+- **Respect domain seams:** Never alter `[INV-xx]` business rules. If a layout change implies new API or state contracts, note them for `software-design` or `implement`.
 
-## Contract
+## Collaborative Flow
 
-| Clause | Rule |
-| --- | --- |
-| **Inputs** | Vague/clear user task + optional tone, OR existing UI code/screenshots to redesign; key actions, data shape, viewport constraints. |
-| **Refuse & Redirect** | Refuse full feature implementation before alignment, altering `[INV-xx]` rules, or proposing fake options differing only in color/radius without structural or typographic contrast. |
-| **Handoff Targets** | Missing business rules ➔ `minimal-domain-modeling`. API/state contracts implied by UI ➔ `software-design`. Approved UI spec / preview ➔ `implement`. |
-| **Stop Gates** | 1. **High-Leverage Alignment (Optional):** Only if task focus and visual tone are both uninferable, ask <= 3 intuitive questions (with defaults) before proposing options.<br>2. **Selection Gate:** Stop after UI Direction Card; stop again after refined UI & Visual Spec (or preview). |
-| **Delivery** | In-session default; write a spec file under `docs/` only on explicit request. Keep small controls small. |
+### 1. Read Context & Subtract
+- **Redesigning existing code:** Read the code first—never re-ask facts already in the repo. Open with a sharp **Top-3 diagnosis** (e.g. border-heavy cards, flat typography, buried primary action) and state what you would cut or demote.
+- **Starting from a vague idea:** Infer sensible defaults (data cardinality, viewport, user mindset) and state them briefly. Only ask 2–3 intuitive questions (mood/reference, primary first-glance action) if the core intent is genuinely unclear.
 
-## Decision Rules
+### 2. Propose with a Point of View
+Consult [visual-craft.md](references/visual-craft.md) and [layout-patterns.md](references/layout-patterns.md), then present:
+- **Recommended Direction (`<Topology> · <Aesthetic Tone>`):**
+  - *Visual stance:* Surface/border restraint, typographic contrast, spacing rhythm, and single accent discipline.
+  - *Focal-flow sketch:* Show reading order and hierarchy with indentation and labels—never draw `+---+` boxes around every section.
+  - *Trade-off:* One sentence on what this optimizes for and what it intentionally gives up.
+- **Contrasting Alternative:** One meaningfully different topology or density/mood (e.g. high-density workbench vs. breathable single-column focus) so the user can react against a real contrast.
 
-| Context / Tension | Do (Good) | Avoid |
-| --- | --- | --- |
-| **Vague prompt vs. code redesign** | For vague prompts, lead with strong default assumptions + contrasting options. For existing code, extract data/actions silently and open with a Top-3 visual/UX diagnosis. | Interrogating users with 5–10 upfront engineering questions or re-asking facts already visible in code. |
-| **Structure + aesthetic pairing** | Pair spatial topology with an explicit aesthetic tone (surface, typography scale, spacing rhythm, accent discipline). | Producing sterile ASCII box-grids with zero visual direction, leaving downstream code to fall back to generic template defaults. |
-| **Hierarchy & restraint** | Create depth with whitespace, alignment, and 2–3 clear typographic/opacity steps; give one primary action strong emphasis. | Wrapping every group in 1px borders + shadows, styling every button filled, or stacking generic equal-width cards. |
-| **Priority & information shape** | Surface primary status, key decision context, and main action above the fold; use aligned rows for multi-item comparison. | Rendering fields in DB-column order or forcing non-tabular/editorial content into rigid CRUD tables. |
-| **Visual convergence** | Offer a lightweight static HTML/component preview when visual calibration is needed before full implementation. | Iterating endlessly on prose specs when the user needs to see spacing, proportion, and contrast with their own eyes. |
+Invite natural feedback (adjust tone, blend elements, or go straight to preview).
 
-## Flow & Verification
-
-1. **Triage entry mode:**
-   - *Existing code:* Inspect code to infer data shape/actions and diagnose Top-3 visual/UX flaws (border clutter, flat hierarchy, buried actions).
-   - *Vague request:* Infer sensible defaults (cardinality, viewport) or ask <= 3 intuitive questions (tone/reference + primary focus) if truly ambiguous.
-2. **Propose distinct options:** Consult [layout-patterns.md](references/layout-patterns.md) and [visual-craft.md](references/visual-craft.md); present the **UI Direction Card** and stop.
-3. **Refine & verify:** On selection, deliver the **UI & Visual Spec** (visual tokens: palette/surface, type scale, spacing rhythm; component hierarchy; empty/loading/error/overflow states; responsive & keyboard flow) or a **static preview**, verified against >= 1 primary path and >= 2 stress cases.
+### 3. Prototype & Calibrate
+- Once the user leans toward a direction, produce a **minimal visual preview** (self-contained static HTML or isolated component with realistic mock data) — or a concise **UI & Visual Spec** (tokens, type scale, spacing, empty/loading/error/overflow states, keyboard flow) if they prefer docs/no-code.
+- **Lead the critique:** Ask the user to react to three concrete things on the preview:
+  1. *First-glance anchor:* Does your eye land on the right decision/status immediately?
+  2. *Breathing room:* Does the density feel calm or cramped?
+  3. *Contrast:* Is the primary action unmistakably distinct from secondary noise?
+- Refine in 1–2 fast visual rounds, then hand off to `implement` (writing to `docs/` only if explicitly requested).
 
 ## References
 
-| Condition | Reference |
+| When | Read |
 | --- | --- |
-| Choosing or contrasting layout topologies and reading flows | [layout-patterns.md](references/layout-patterns.md) |
-| Defining aesthetic tone, typography, surface/border restraint, and anti-slop rules | [visual-craft.md](references/visual-craft.md) |
+| Setting aesthetic tone, typography hierarchy, surface restraint, and anti-slop rules | [visual-craft.md](references/visual-craft.md) |
+| Choosing or contrasting spatial topologies and narrow-screen fallbacks | [layout-patterns.md](references/layout-patterns.md) |
+
 
 
