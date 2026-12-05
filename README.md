@@ -71,4 +71,4 @@ dependencies, global installation, and upgrades.
 
 - [Installation and activation](docs/installation.md)
 - [Repository maintenance and authoring sources](docs/maintaining.md)
-- [Skill authoring policy](guide.md)
+- [Skill authoring policy](docs/skill-policy.md)

@@ -15,16 +15,21 @@ Review concrete costs and benefits, not module size or a preferred refactoring.
 - **Non-goals (refuse):** Refuse modifying code, prescribing finalized interface
   signatures, mandating a target file tree, or writing full migration plans.
   Refuse new-feature design and goal-driven redesign (refer to `software-design`).
+  When refusing, apply constructive redirection: explain the review boundary,
+  summarize findings status, and provide the exact prompt to transition to
+  `software-design` or `implement`.
 - **Handoff targets:** Hand off target design, finalized interfaces, and
   migration plans—together with review evidence, constraints, improvement
   directions, and verification needs—to `software-design`. Hand off approved
   code changes to `implement`. Hand off missing or contradictory business rules
   to `minimal-domain-modeling`.
 - **Mandatory approval gates (must stop):**
-  - **Review-only handoff gate:** Stop after presenting ranked findings and
-    improvement directions. Even when implementation is also requested, resolve
-    important candidate choices and hand off to `software-design` without
-    modifying code or bypassing its design approval gate.
+  - **Review-only handoff gate:** Stop after presenting ranked findings and the
+    **10-Second Review Summary Card**. Present a Decision-Ready Gate with actionable
+    choices (`[1] Hand off to software-design to formalize target design`,
+    `[2] Drill down into specific finding evidence`, `[3] Retain current structure as-is`).
+    Even when implementation is also requested, resolve candidate choices and hand off
+    to `software-design` without modifying code or bypassing its design approval gate.
   - **Blocking unknowns gate:** When missing code, context, or business
     constraints could invalidate a recommendation, ask the user before
     finalizing or explicitly mark affected judgments as provisional.
@@ -119,7 +124,16 @@ Review concrete costs and benefits, not module size or a preferred refactoring.
   ownership, and failure semantics without prescribing finalized signatures, a
   mandatory file tree, or a full migration plan.
 - Sketch a representative caller interaction only when it clarifies a trade-off.
-- *Intermediate deliverable:* Ranked findings with improvement directions,
+- Formulate the **10-Second Review Summary Card**:
+  ```text
+  [Phase Compass] [Code Structure Review: ⏳ Findings Ready] ➔ [Software Design: ⏸ Pending]
+  [Top Costs/Smells] 1. <Path:Line> - High caller burden (<demonstrated scenario cost>)
+                     2. <Path:Line> - Leaked technical mechanism (<demonstrated scenario cost>)
+                     3. <Path:Line> - Scattered invariant ownership (<demonstrated scenario cost>)
+  [Best ROI Path]    <1-sentence direction with highest benefit/risk ratio>
+  [Action Choices]   [1] Hand off to software-design to formalize target design | [2] Drill into specific finding | [3] Retain current structure
+  ```
+- *Intermediate deliverable:* 10-Second Review Summary Card, ranked findings with improvement directions,
   trade-offs, and verification needs.
 - *Stopping condition:* Priorities and directions are grounded in evidence,
   major costs and verification needs are explicit, and out-of-scope design or

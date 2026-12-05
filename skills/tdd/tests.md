@@ -131,6 +131,55 @@ test("calculateTotal sums line items", () => {
 });
 ```
 
+### D. Minimal Fixtures vs Irrelevant Data Noise
+
+```typescript
+// BAD: Giant fake payload full of irrelevant fields obscuring the test's causal factor
+test("inactive user cannot place order", async () => {
+  const user = {
+    id: "u_1",
+    name: "Alice",
+    email: "alice@example.com",
+    avatarUrl: "https://example.com/avatar.png",
+    address: { street: "123 Main St", city: "Springfield", zip: "97477" },
+    role: "customer",
+    preferredLocale: "en-US",
+    loyaltyPoints: 120,
+    isActive: false, // The only field that actually matters!
+  };
+  await expect(placeOrder(user, cart)).rejects.toThrow(UserInactiveError);
+});
+
+// GOOD: Minimal setup highlighting only the causal condition
+test("inactive user cannot place order", async () => {
+  const user = createTestUser({ isActive: false }); // Defaults hide noise
+  await expect(placeOrder(user, cart)).rejects.toThrow(UserInactiveError);
+});
+```
+
+### E. Semantic Red vs Structural Red
+
+```typescript
+// BAD: Structural/accidental Red (syntax error, broken import, typo)
+// Runner output: "TypeError: Cannot read properties of undefined (reading 'split')"
+// -> Fails before reaching the domain condition; gives false confidence of sensitivity.
+
+// GOOD: Semantic Red (explicit assertion failure on missing domain behavior)
+// Runner output: "Expected [OrderAlreadyPaidError], but received: [OrderResult: success]"
+// -> Proves the test is sensitive strictly to the absence of the business invariant.
+```
+
+### F. Test Pruning & Consolidation vs Suite Rot
+
+When advancing through vertical slices, earlier low-tier scaffolding tests (Tier 3)
+can become redundant once higher-tier invariant or property tests (Tier 1/Tier 2)
+exercise the identical boundary through the public seam.
+
+- **Rule:** Keep human-owned Tier 1 invariants forever.
+- **Rule:** If an early implementation-detail test is fully subsumed by an invariant
+  test, prune or consolidate it during the Refactor phase to keep the test suite lean
+  and reduce cognitive debt.
+
 ---
 
 ## 3. Test Quality & Clean-up Checklist
@@ -141,7 +190,9 @@ Evaluate every test against this checklist during the Refactor & Clean-up phase:
 - [ ] **Contract Tier:** Does it protect a clear Business Invariant, System Property, or Technical Boundary?
 - [ ] **Survival through Refactoring:** Can the internal class structure, file organization, or algorithm be changed without rewriting this test?
 - [ ] **Independent Truth:** Does the expected value come from an external fact/literal rather than mirroring code computation?
+- [ ] **Minimal Fixtures:** Are only assertion-relevant properties explicitly stated in test setups?
 - [ ] **Boundary Mocking:** Are mocks strictly confined to external networks, clocks, or databases?
+- [ ] **Semantic Red History:** Did this test physically fail with an explicit assertion mismatch before code was written?
 - [ ] **No Weakened Assertions:** Did the test retain its original rigor without relaxed type checks or loosened thresholds?
-- [ ] **Red-to-Green History:** Did this test physically fail before the implementation code was written?
+- [ ] **Test Pruning:** Were redundant or subsumed low-tier scaffolding tests pruned?
 

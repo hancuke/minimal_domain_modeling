@@ -18,7 +18,10 @@ Hand off implementation only when requested and approved.
 - **Non-goals (refuse):** Refuse requests to directly modify or implement code
   without an approved design. Refuse standalone code-structure assessment without
   target-design intent (refer to `code-structure-review`). Refuse inventing or
-  deciding unconfirmed business meaning (refer to `minimal-domain-modeling`).
+  deciding unconfirmed business meaning (refer to `minimal-domain-modeling`). When
+  refusing, apply constructive redirection: explain the boundary, state current design
+  status, and provide the exact prompt to transition to `minimal-domain-modeling`,
+  `code-structure-review`, or `implement`.
 - **Handoff targets:** Hand off missing or contradictory business rules to
   `minimal-domain-modeling`. Hand off standalone code-structure assessment to
   `code-structure-review`. Hand off approved design, responsibilities, interfaces,
@@ -29,13 +32,21 @@ Hand off implementation only when requested and approved.
     clarification or hand off to `minimal-domain-modeling`. Do not proceed with
     unverified assumptions.
   - **Design approval gate:** Before editing code or starting implementation,
-    present the design and stop for explicit user approval. A code-change or
-    design-document request alone is not design approval. Implement only when
-    both approval and an implementation request are present. Renew approval for
-    material changes to approved structure, interfaces, or behavior.
+    present the **10-Second Cognitive Summary Card** and stop for explicit user
+    approval via actionable choices (`[1] Approve & proceed to implement/tdd`,
+    `[2] Adjust interfaces or seams`, `[3] Contrast against simpler baseline`). A
+    code-change or design-document request alone is not design approval. Implement
+    only when both approval and an implementation request are present. Renew
+    approval for material changes to approved structure, interfaces, or behavior.
 
 ## Principles
 
+- **Invariant lineage and contract protection:** Map confirmed upstream domain
+  invariants (`[INV-xx]`) directly to public seams, return types, and explicit error
+  contracts. Ensure callers cannot violate domain invariants without receiving a
+  handled business error.
+  - **Good:** Map `[INV-01]` (no double charge) to `processPayment()` returning an explicit `PaymentAlreadyProcessedError`.
+  - **Avoid:** Expose an open persistence helper `saveTransaction()` and expect callers to manually check double-charge invariants.
 - **Whole before parts:** Optimize software structure within the problem's scope
   before local details. Existing code is evidence, not a template. Reorganize or
   remove objects and responsibilities when that simplifies the structure.
@@ -91,11 +102,21 @@ Hand off implementation only when requested and approved.
   depends on lifecycle state or transition rules are scattered. Consult relevant
   shared references when applicable.
 - Derive the minimal caller interfaces: operations, inputs, results, usage constraints,
-  and failure semantics. Make dependency directions strictly unidirectional.
+  and failure semantics mapped explicitly to upstream `[INV-xx]` invariants. Make
+  dependency directions strictly unidirectional.
 - Show directory and key file layout when requested, when preparing cross-session
   handoff, or when physical placement clarifies a boundary (leaving internal details
   to `implement`).
-- *Intermediate deliverable:* Structural model with component responsibilities,
+- Formulate the **10-Second Cognitive Summary Card**:
+  ```text
+  [Phase Compass] [Domain Model: ✅ Confirmed] ➔ [Software Design: ⏳ Gate Review] ➔ [Implement/TDD: ⏸ Pending]
+  [Core Responsibility] <1-sentence core responsibility and boundary definition>
+  [Public Seam(s)]       `<entryPointMethod(args)>` protecting upstream `[INV-xx]`
+  [Dependency Flow]      `<Caller> ➔ <Business Module> ➔ <Technical Port/Store>` (unidirectional)
+  [Invariant Lineage]    Maps `[INV-01]` ➔ `methodA()`, `[INV-02]` ➔ `DomainErrorX`
+  [Action Choices]       [1] Approve & proceed to implement/tdd | [2] Adjust interface/seams | [3] Compare simpler baseline
+  ```
+- *Intermediate deliverable:* 10-Second Cognitive Summary Card, structural model with component responsibilities,
   dependency directions, state/effect owners, and minimal caller interfaces.
 - *Stopping condition:* Target structure supports all required scenarios; ownership
   of rules and effects is unambiguous; public business entry points and internal

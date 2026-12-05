@@ -59,6 +59,27 @@ without losing meaning.
     strategies across latency, consistency, and memory cost.
   - **Avoid:** Write three separate narrative paragraphs repeating the same
     attribute labels, or force a table for a single-sentence answer.
+- **Progressive disclosure & 10-second cognitive summaries:** Precede complex
+  models, designs, reviews, or test plans with a structured cognitive summary
+  card (< 10 lines) capturing core problem, boundaries, invariants, and next
+  action. Keep extensive scenario traces or complete document bodies in durable
+  files or secondary sections rather than terminal-flooding dumps.
+  - **Good:** Present a 6-line card summarizing problem, 3 concepts, and 2 invariants,
+    referencing `docs/modules/order/model.md` for full scenario proofs.
+  - **Avoid:** Dump 200 lines of unformatted analysis and scenario logs in a single turn.
+- **Decision-ready gates and actionable choices:** When pausing for approval or
+  resolving ambiguities, present the choice in an immediately actionable form:
+  state what is being decided, provide an explicit recommendation with rationale,
+  and enumerate direct action options.
+  - **Good:** State the blocking choice, recommend Option A with reason, and provide
+    `[1] Accept Option A | [2] Switch to Option B | [3] Supply custom rule`.
+  - **Avoid:** Stop with an open-ended "What do you think?" or passive "Awaiting approval".
+- **Constructive redirection on boundaries:** When refusing an out-of-scope request,
+  never stop at a flat refusal. State the boundary, summarize the current deliverable
+  status, and provide the exact prompt or command to invoke the appropriate skill.
+  - **Good:** "Implementation cannot begin without design approval. Current domain model
+    is confirmed. Run `software-design` with: 'Design software structure and interfaces for the confirmed Order model'."
+  - **Avoid:** "I cannot write code in this skill. Request refused."
 
 ### Default communication patterns
 
@@ -68,8 +89,10 @@ than treating them as mandatory outlines.
 | Task | What the reader needs first | Default progression |
 | --- | --- | --- |
 | Conversational answer | A direct response to the question | Answer, explanation, necessary details |
-| Technical design | The problem, goals, and constraints | Goals and constraints, architecture, trade-offs and details |
-| Business model | Necessary problem context and defined concepts | Problem and outcome, concepts and responsibilities, lifecycles and collaboration, invariants |
+| Multi-stage workflow | Holistic progress orientation | **Phase Compass** (`[Phase A: Done] ➔ [Phase B: Review] ➔ [Phase C: Pending]`), 10-Second Summary, core content |
+| Approval gate | Decision context and clear choices | 10-Second Summary, recommendation with rationale, actionable choices |
+| Technical design | The problem, goals, and constraints | 10-Second Summary, goals & constraints, architecture, trade-offs |
+| Business model | Problem context, defined concepts & rules | 10-Second Summary, concepts & responsibilities, invariants (`[INV-xx]`), scenarios |
 | Research report | The finding and its confidence or limits | Conclusion, evidence, reasoning and limitations |
 
 ## Verification

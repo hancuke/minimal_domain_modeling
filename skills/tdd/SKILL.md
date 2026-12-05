@@ -37,14 +37,15 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
   - Hand off whole-module structural assessment and cross-boundary hygiene to
     `code-structure-review`.
 - **Mandatory approval gates (must stop):**
-  - **Seam & Protection Gate:** Before writing any test, declare the public seam
-    under test and the specific contract tier it protects (Business Invariant,
-    System Property, or Implementation Constraint). Confirm unestablished seams
-    with the user.
+  - **Seam & Protection Gate:** Before writing any test, establish a concise
+    **Slice Backlog** (3–5 vertical slices, business intent only) and present a
+    **10-Second Cognitive Summary** (Seam, Protection Tier, Given-When-Then) for the
+    immediate slice. Confirm unestablished seams or ambiguous tiers with the user.
   - **Real-Red Verification Gate:** After writing a failing test, physically
-    execute the test runner. Verify that the failure message and stack trace
-    precisely match the missing business behavior, and not a syntax error,
-    import failure, or framework misconfiguration.
+    execute the test runner. Verify **Semantic Red** over mere structural failure:
+    the failure message must be an assertion failure or handled domain exception
+    demonstrating the missing business behavior, not an unhandled syntax error,
+    import failure, or unexpected `TypeError: undefined is not a function`.
   - **Test Immutability Gate:** Once a test is confirmed red and execution
     advances to implementation, the test code is frozen. The agent must never
     alter assertions, loosen thresholds, or skip tests to make the implementation
@@ -62,11 +63,18 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
     with specific internal arguments.
 - **Tracer bullets over horizontal slicing:** Implement one vertical slice at a
   time: one seam, one failing test, minimal passing code, and immediate local
-  cleanup. What each cycle teaches guides the next slice.
+  cleanup. What each cycle teaches guides the next slice. Maintain a compact
+  **Slice Backlog** (3–5 items) to keep scope bounded and progress visible.
   - **Good:** Write one test for empty cart rejection, make it pass, clean up,
     then write the test for single-item checkout.
   - **Avoid:** Generate 20 test cases covering the entire checkout workflow upfront
     against imagined internal components before implementing anything.
+- **Zero fixture noise (minimal data):** Populate only the properties and state
+  directly relevant to the behavior being asserted. Hide unrelated boilerplate
+  behind defaults or factories to keep causal relationships immediately readable.
+  - **Good:** `{ cart: [{ price: 10 }], payment: validPayment }` when testing price calculation.
+  - **Avoid:** Specifying 20 irrelevant user/item metadata fields (`avatarUrl`, `zipCode`, `tags`)
+    that distract from the rule under test.
 - **Every test protects an explicit contract:** Classify each test into one of
   three quality tiers:
   1. *Business Invariants & Rules:* Human-owned truths that cannot be violated
@@ -94,26 +102,37 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
 
 ## Workflow
 
-### 1. Identify seam and target contract
-- Inspect the approved design or reproduction request. Select the smallest
-  coherent vertical slice.
+### 1. Identify seam, slice plan, and target contract
+- Inspect the approved design or reproduction request. Establish or update the
+  **Slice Backlog** (3–5 vertical slices, business intent only).
+- Select the next uncompleted slice.
 - Define the public seam (API entry point or module boundary).
 - Select the dependency substitution strategy per [mocking.md](mocking.md):
   isolate external networks or storage only; do not mock internal components.
 - State the protection tier (Business Invariant, System Property, or
   Implementation Constraint).
-- *Intermediate deliverable:* Declared seam and contract statement.
+- Present the **10-Second Cognitive Summary Card**:
+  ```text
+  [Contract Tier] Tier 1: Business Invariant (e.g. Order cannot be paid twice)
+  [Public Seam]   `payOrder(orderId, payment)`
+  [Scenario]
+    - Given: An order already in 'paid' status
+    - When:  `payOrder` is invoked again with valid payment
+    - Then:  Rejects with `OrderAlreadyPaidError`; payment balance unchanged
+  ```
+- *Intermediate deliverable:* Updated Slice Backlog, Cognitive Summary Card, declared seam.
 - *Stopping condition:* The seam and protection goal are unambiguous; the
   Seam & Protection Gate is satisfied.
 
 ### 2. Red Phase: Author test and verify physical failure
 - Author a single, focused test case asserting expected observable behavior
-  per [tests.md](tests.md).
+  per [tests.md](tests.md) using minimal fixtures.
 - Run the test suite via the project's test command.
-- Inspect the output: confirm the test fails strictly because the target
-  behavior is absent or throws an unhandled domain exception.
+- Inspect the output: confirm **Semantic Red** (the failure is an explicit
+  assertion error or missing domain exception expressing absent behavior, not a
+  syntax error, import failure, or unintended `TypeError: undefined is not a function`).
 - Freeze the test file under the *Test Immutability Gate*.
-- *Intermediate deliverable:* Executed failing test with confirmed failure log.
+- *Intermediate deliverable:* Executed failing test with confirmed semantic failure log.
 - *Stopping condition:* Real-Red Verification Gate passes; failure proves the
   test is sensitive to the missing capability.
 
@@ -131,21 +150,27 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
   - Remove duplication and consolidate branching.
   - Ensure technical mechanics (e.g. SQL, serialization) do not leak into
     business workflow functions.
+- **Prune and consolidate tests:** If higher-tier business invariant tests fully
+  subsume early, low-tier scaffolding or trivial boundary tests, prune the redundant
+  scaffolding tests while keeping domain contracts intact.
 - Run the [tests.md](tests.md) quality checklist: remove redundant assertions,
-  verify no tautological checks, and confirm no internal mocks were introduced.
+  verify no tautological checks, remove fixture noise, and confirm no internal mocks were introduced.
 - Re-run tests to verify that behavior is preserved.
-- *Intermediate deliverable:* Clean, cohesive code and tests with verified green status.
+- Mark the current slice `[x]` in the Slice Backlog.
+- *Intermediate deliverable:* Clean, cohesive code, lean test suite, and verified green status.
 - *Stopping condition:* Code is clean, tests pass without warnings, ready for
   the next vertical slice.
 
 ## Verification
 
 ### Observable evidence
+- Slice Backlog progression (e.g. 1 of 3 complete, 2 of 3 complete).
+- 10-Second Cognitive Summary Card for each completed vertical slice.
 - Physical terminal execution logs showing both:
-  1. The initial Red failure message demonstrating missing behavior.
+  1. The initial Semantic Red failure message demonstrating missing behavior.
   2. The subsequent Green passing status.
 - Unified diff showing:
-  - The focused test verifying behavior via public seams.
+  - The focused test verifying behavior via public seams with minimal fixtures.
   - The minimal production implementation strictly bounded by the test.
   - No assertion tampering in frozen tests.
 
@@ -154,6 +179,8 @@ and concrete rules to eliminate implementation-coupled and tautological tests.
   mocking of internal collaborators or access to private properties.
 - **Contract protection:** Every test maps to a declared Business Invariant,
   System Property, or Implementation Constraint.
+- **Cognitive clarity:** Minimal fixture noise; tests state business causality directly.
+- **Suite leanliness:** Subsumed intermediate scaffolding tests pruned; no tautological checks.
 - **Immutability compliance:** Test expectations were not downgraded, relaxed, or
   bypassed to accommodate implementation difficulties.
 - **Anti-tautological ground truth:** All expected values are fixed literals or

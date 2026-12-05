@@ -16,20 +16,33 @@ matter more than concept count.
   architectural templates.
 - **Non-goals (refuse):** Refuse requests to design software architecture, class
   hierarchies, database schemas/DDL, API contracts, or code implementations. Refuse
-  purely technical refactorings that carry no business rule changes.
+  purely technical refactorings that carry no business rule changes. When refusing,
+  apply constructive redirection: state the boundary, summarize current domain
+  model progress, and provide the exact transition prompt to invoke `software-design`
+  once business meaning is confirmed.
 - **Handoff targets:** Hand off the confirmed model as a business contract to
   `software-design` for software structure and interface design. Hand off approved
   code changes to `implement`. Neither handoff alters confirmed business meaning.
 - **Mandatory approval gates (must stop):**
   - **Unknowns and contradictions gate:** When missing facts or conflicting rules
     affect identity, key rules, lifecycles, ownership, or legal/retention obligations,
-    stop and ask for user clarification. Do not invent business assumptions or default rules.
+    stop and present a Decision-Ready Gate: isolate the blocking contradiction from
+    minor assumptions, provide a recommended resolution with business rationale, and
+    offer explicit action choices (`[1] Accept recommendation`, `[2] Select alternative`,
+    `[3] Specify custom rule`). Do not invent unconfirmed business rules silently.
   - **Model confirmation gate:** Before finalizing a durable model artifact or handing
-    off to design, present provisional assumptions and scenario validation results,
-    then stop for explicit user confirmation.
+    off to design, present the **10-Second Cognitive Summary Card** and stop for
+    explicit user confirmation via actionable choices (`[1] Approve & hand off to software-design`,
+    `[2] Adjust concepts or invariants`, `[3] Inspect detailed scenario walkthroughs`).
 
 ## Principles
 
+- **Traceable invariant lineage:** Tag every business invariant and decision rule with
+  a durable identifier (e.g., `[INV-01]`, `[RULE-01]`). These identifiers serve as
+  authoritative contractual anchors for downstream interface error semantics in
+  `software-design` and Tier-1 test suites in `tdd`.
+  - **Good:** Define `[INV-01]: Cancelled order line items must preserve original price and commitment history.`
+  - **Avoid:** Bury rules in paragraph prose without distinct identifiers, forcing downstream designers to guess rule boundaries.
 - **Minimal sufficiency:** Merge or remove a concept only if all required facts,
   rules, and boundaries remain expressible. Retain distinctions justified by
   independent identity, rules, or lifecycles, not hypothetical reuse.
@@ -61,12 +74,12 @@ the steps affected by the change.
 
 ### 2. Discover concepts and clarify rules
 - Identify candidate concepts, identity needs, essential facts, and ownership boundaries.
-- Clarify business rules through four perspectives:
-  - *Invariant:* Which observable business states are invalid?
-  - *Precondition:* Who may perform this operation, under what conditions, and when must it be rejected?
-  - *Decision rule:* Which facts and policies determine the conclusion or branch?
-  - *Postcondition:* What business facts must hold immediately upon operation success?
-- *Intermediate deliverable:* Candidate concept catalog with justified concepts and rule perspectives.
+- Clarify business rules through four perspectives, assigning permanent identifiers:
+  - *Invariant (`[INV-xx]`):* Which observable business states are invalid?
+  - *Precondition (`[PRE-xx]`):* Who may perform this operation, under what conditions, and when must it be rejected?
+  - *Decision rule (`[RULE-xx]`):* Which facts and policies determine the conclusion or branch?
+  - *Postcondition (`[POST-xx]`):* What business facts must hold immediately upon operation success?
+- *Intermediate deliverable:* Candidate concept catalog with justified concepts and tagged rule perspectives (`[INV-xx]`).
 - *Stopping condition:* Every retained concept is justified; no confirmed business requirement is lost through simplification.
 
 ### 3. Organize responsibilities, lifecycles, and collaboration
@@ -74,7 +87,16 @@ the steps affected by the change.
 - Model lifecycles (creation, triggers, allowed and rejected transitions, terminal states).
 - Define collaboration sequences: initiating action, participants, decisions, and resulting facts.
 - When business facts, decisions, history, or commitments must remain available over time, read [Business facts and retention obligations](references/information-and-retention.md).
-- *Intermediate deliverable:* Lifecycle state transitions and collaboration flows with explicit ownership.
+- Formulate the **10-Second Cognitive Summary Card**:
+  ```text
+  [Phase Compass] [Domain Model: ⏳ Gate Review] ➔ [Software Design: ⏸ Pending] ➔ [TDD/Implement: ⏸ Pending]
+  [Core Problem]  <1-sentence statement of essential business tension>
+  [Key Concepts]  ConceptA (role), ConceptB (role), ConceptC (role)
+  [Invariants]    [INV-01] <Rule description>, [INV-02] <Rule description>
+  [Handoff Seam]  Ready for software-design to derive component boundaries and interfaces
+  [Action Choices] [1] Approve & hand off to software-design | [2] Adjust rules/concepts | [3] Inspect scenario traces
+  ```
+- *Intermediate deliverable:* 10-Second Cognitive Summary Card, lifecycle state transitions, and collaboration flows with explicit ownership.
 - *Stopping condition:* Every business rule has an owner; cross-concept collaborations and retention commitments have explicit participants.
 
 ## Verification

@@ -18,7 +18,10 @@ design boundaries.
   request or when required design approval is missing. Refuse redesigning module
   boundaries, altering public contracts, or inventing unconfirmed business rules
   during implementation. Refuse creating generic utility dumping grounds or
-  speculative abstractions without a concrete responsibility.
+  speculative abstractions without a concrete responsibility. When refusing,
+  apply constructive redirection: explain what prerequisite is missing, state current
+  code/design status, and supply the exact prompt to run `software-design` or
+  `minimal-domain-modeling`.
 - **Handoff targets:** Return material changes to responsibilities, module
   boundaries, public contracts, dependency direction, failure semantics, or
   behavior to `software-design` with evidence. Hand off missing or contradictory
@@ -28,13 +31,14 @@ design boundaries.
   - **Unapproved change gate:** Stop if implementation is not explicitly
     requested or if a required design lacks approval. An implementation request,
     document presence, or a "ready" label alone does not approve an unapproved
-    design.
+    design. Provide constructive redirection to `software-design`.
   - **Design drift gate:** Stop the affected work if repository drift, missing
     decisions, or implementation discoveries require material changes to
     approved boundaries, public contracts, dependency direction, or failure
-    semantics. Return the specific discrepancy to `software-design` and seek
-    renewed approval before proceeding. (Incidental file drift that does not
-    invalidate contracts may be resolved locally.)
+    semantics. Present a Decision-Ready Gate: isolate the specific discrepancy
+    against approved contracts or invariants (`[INV-xx]`), state the recommended
+    resolution, and offer action choices (`[1] Return to software-design with drift delta`,
+    `[2] Revert local implementation divergence`, `[3] Clarify specific assumption`).
 - **Missing dependencies:** Report any missing required skills or references and
   the affected work explicitly; never claim their workflows have been applied.
 
@@ -89,7 +93,8 @@ design boundaries.
 
 ### 1. Inspect and validate contract
 - Inspect the approved design or established behavior, relevant implementations,
-  representative callers, and existing tests.
+  representative callers, and existing tests. Anchor status with the **Phase Compass**:
+  `[Phase Compass] [Software Design: ✅ Approved] ➔ [Implement: ⏳ In Progress] ➔ [Verification: ⏸ Pending]`
 - **Cross-session design intake (when implementing from a design document):**
   Treat the document as a design contract, not proof of implementation or
   verification. Confirm goal, scope, contracts, approval status, and unresolved
@@ -112,6 +117,7 @@ design boundaries.
 - Include:
   - Business directory and files to create or reuse, with each file's
     responsibility and representative function names.
+  - Cross-references showing which file/entry point protects which upstream invariant (`[INV-xx]`).
   - Distinction between public business entry points, internal rules, and
     technical implementations, identifying allowed external entry points.
   - Reused interfaces, allowed dependency directions, and concrete wiring at the

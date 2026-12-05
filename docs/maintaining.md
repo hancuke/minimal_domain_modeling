@@ -56,7 +56,7 @@ reference material. Required dependencies must identify both the dependency and
 when it must be read; installation must make the required skills and reference
 files available.
 
-The README, `guide.md`, and `docs/` are human-facing documentation, not runtime
+The README and `docs/` are human-facing documentation, not runtime
 skill content. Keep them out of the agent's skill context. Skill content and
 maintainer documentation are written in English for use across tools and
 audiences. This package uses only the standard `name` and `description` metadata
@@ -125,7 +125,7 @@ explicitly and never claim an unperformed workflow is complete.
 
 ## Authoring Sources
 
-Follow the [Skill Authoring Policy](../guide.md) when creating or revising skills.
+Follow the [Skill Authoring Policy](skill-policy.md) when creating or revising skills.
 It is the canonical policy for skill organization, examples, workflows, and
 review criteria; do not maintain a second authoring specification here.
 
