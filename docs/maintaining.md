@@ -53,7 +53,8 @@ minimal_domain_modeling/
     `-- ui-design/
         |-- SKILL.md
         `-- references/
-            `-- layout-patterns.md
+            |-- layout-patterns.md
+            `-- visual-craft.md
 ```
 
 Each subdirectory under `skills/` defines a skill. Skills may collaborate or share

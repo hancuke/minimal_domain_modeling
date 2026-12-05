@@ -34,15 +34,12 @@ each option represents a genuine trade-off:
 Do not present cosmetic differences (card borders, accent colors, padding
 tweaks, or icon swaps) as separate layout options.
 
-## Wireframe checklist
+## Focal-Flow Sketch Checklist
 
-Before presenting options, verify each ASCII wireframe makes four things
-immediately visible:
+Before presenting options, verify each layout sketch makes four things
+immediately visible **without drawing rigid boxes around every group**:
 
-1. **Primary reading order:** Where the user looks first and what follows.
-2. **Primary action placement:** Where the main decision or submit control sits
-   relative to the information needed to make it.
-3. **Secondary/supporting regions:** Filters, metadata, or secondary actions
-   visually subordinated to the main task.
-4. **Overflow and state resilience:** Where empty, loading, error, and long
-   content states land without breaking the layout.
+1. **Primary reading order & focal anchor:** Where the eye lands first (largest/highest-contrast element) and what follows.
+2. **Primary action placement:** Where the single emphasized decision or submit control sits relative to the context needed to act.
+3. **Subordinated regions:** Filters, metadata, and secondary actions visually quieted via spacing, size, or muted tone.
+4. **Overflow and state resilience:** Where empty, loading, error, and long content states land without breaking proportion or alignment.
