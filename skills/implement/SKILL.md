@@ -128,7 +128,9 @@ design boundaries.
 - Keep dependent callers consistent and preserve business invariants, failure
   semantics, and backward compatibility.
 - Add focused test coverage for changed behavior and important failure modes
-  while preserving constraints protected by existing tests.
+  while preserving constraints protected by existing tests. When working
+  test-first or reproducing defects, apply the `tdd` skill to drive the
+  red-green-refactor loop within the established placement map.
 - *Intermediate deliverable:* Implemented code and focused tests matching the
   placement map.
 - *Stopping condition:* All planned responsibilities are implemented without

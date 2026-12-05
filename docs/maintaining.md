@@ -39,6 +39,10 @@ minimal_domain_modeling/
     |       `-- state-and-transitions.md
     |-- implement/
     |   `-- SKILL.md
+    |-- tdd/
+    |   |-- SKILL.md
+    |   |-- mocking.md
+    |   `-- tests.md
     |-- documentation-management/
     |   `-- SKILL.md
     `-- ui-design/
@@ -90,6 +94,12 @@ General writing rules are maintained only in
 skills retain their specialized principles, examples, workflows, and delivery
 requirements without a mandatory reference to Communication Policy. The policy
 is not a required dependency for installing other skills independently.
+
+`tdd` serves as the test-first execution engine during implementation or defect
+reproduction. It enforces seam-based testing, physical red-to-green verification,
+and the Test Immutability Gate to prevent agent test-tampering. Its local
+`mocking.md` and `tests.md` provide dependency isolation strategies and
+multi-tier quality contract examples.
 
 ## Shared References
 

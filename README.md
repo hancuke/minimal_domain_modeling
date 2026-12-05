@@ -34,6 +34,7 @@ business meaning to designing software and implementing agreed changes.
 | Assess whether existing code structure needs improvement | [code-structure-review](skills/code-structure-review/SKILL.md) |
 | Decide software boundaries and contracts | [software-design](skills/software-design/SKILL.md) |
 | Implement an agreed change | [implement](skills/implement/SKILL.md) |
+| Drive implementation test-first via red-green-refactor loops | [tdd](skills/tdd/SKILL.md) |
 | Design UI layouts, compare options, and specify interactions | [ui-design](skills/ui-design/SKILL.md) |
 | Organize docs, sync outdated docs, and manage handoffs | [documentation-management](skills/documentation-management/SKILL.md) |
 | Make outputs clearer and more useful for decisions | [communication-policy](skills/communication-policy/SKILL.md) |
