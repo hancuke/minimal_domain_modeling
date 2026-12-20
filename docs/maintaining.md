@@ -4,9 +4,10 @@
 
 This document covers repository organization, shared references, and authoring
 sources. For skill behavior, responsibility boundaries, approval gates, and
-handoffs, read the corresponding [SKILL.md](../README.md#choose-a-skill) rather
-than maintaining a second specification here. For installation and upgrades,
-see the [installation guide](installation.md).
+handoffs, find the corresponding `SKILL.md` in the
+[skill directory](../README.md#choose-a-skill) rather than maintaining a second
+specification here. For installation and upgrades, see the
+[installation guide](installation.md).
 
 ## Repository Layout
 

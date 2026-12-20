@@ -27,15 +27,29 @@ npx skills add hancuke/minimal_domain_modeling \
   --global
 ```
 
-Replace the `--skill` value with `communication-policy`, `code-structure-review`, `implement`, or `ui-design` to install another skill. When installing `software-design`, also install its reference dependency and the skill that handles implementation:
+Replace `--skill` with any name from `--list` to install it. For example,
+`software-design` can run on its own:
 
 ```sh
-npx skills add hancuke/minimal_domain_modeling --skill code-structure-review
 npx skills add hancuke/minimal_domain_modeling --skill software-design
-npx skills add hancuke/minimal_domain_modeling --skill implement
 ```
 
-Choose the same agent and installation scope for all three installations so the directories share one skills parent directory. Do not assume the installer resolves cross-skill dependencies automatically. After installation, check that the local state-and-transitions reference and all four cross-skill references in `software-design/SKILL.md` are readable and that the agent can find `implement`. Report missing dependencies explicitly; rules that were not loaded must not be treated as applied.
+### Optional references and handoffs
+
+- **Shared references:** Install `code-structure-review` alongside
+  `software-design` to make the optional design references available. Choose the
+  same agent and installation scope so the directories share a parent. Without
+  these references, `software-design` uses its own guidance and marks affected
+  judgments provisional.
+- **Skill handoffs:** Install `implement` if you want to continue from an
+  approved design into implementation. Likewise, install any other handoff
+  target you plan to use, and make sure the agent can load it. A handoff does
+  not install a missing skill. If a target is unavailable, keep the handoff in
+  chat and do not claim the next phase ran.
+
+Verify that the agent can find the installed skills and read the references
+you intend to use. Do not assume the installer resolves cross-skill references
+or activation automatically.
 
 `npm install skills` installs only the Skills CLI, not this repository's skills. This repository does not need to be published to npm.
 
@@ -91,15 +105,16 @@ test ! -e "$HOME/.claude/skills/minimal-domain-modeling" &&
   cp -R skills/minimal-domain-modeling "$HOME/.claude/skills/"
 ```
 
-Install the software-design and implementation skills together with their shared references under the same parent directory:
+  To use `software-design` on its own, copy just its directory:
 
 ```sh
 mkdir -p "$HOME/.claude/skills"
-test ! -e "$HOME/.claude/skills/code-structure-review" &&
   test ! -e "$HOME/.claude/skills/software-design" &&
-  test ! -e "$HOME/.claude/skills/implement" &&
-  cp -R skills/code-structure-review skills/software-design skills/implement "$HOME/.claude/skills/"
+    cp -R skills/software-design "$HOME/.claude/skills/"
 ```
+
+  Copy `code-structure-review` separately into the same parent directory for its
+  optional shared references, and `implement` for the implementation handoff.
 
 For a Claude Code project-level installation, run this from the target business project's root and replace the source path with this project's actual location:
 
@@ -109,7 +124,8 @@ test ! -e .claude/skills/minimal-domain-modeling &&
   cp -R /path/to/minimal_domain_modeling/skills/minimal-domain-modeling .claude/skills/
 ```
 
-For project-level installation of the software-design and implementation skills, likewise place all three complete directories under `.claude/skills/`.
+For project-level installation of other skills, copy each complete directory
+you need under `.claude/skills/`.
 The commands above stop copying if a directory with the same name already exists; they are not update commands.
 After starting a new session, invoke `/minimal-domain-modeling` explicitly or trigger it with a relevant modeling request.
 

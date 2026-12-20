@@ -16,7 +16,7 @@ through real visual previews rather than sterile wireframe tables.
 - **Subtract before arranging:** Every screen gets one primary focal anchor. Demote, merge, or tuck away secondary metadata before designing containers.
 - **Strong POV over neutral polling:** Lead with one recommended direction and *why*; offer at most one genuinely contrasting alternative to test boundaries.
 - **Show, don't just describe:** Prose and ASCII cannot prove beauty. Move to a lightweight static HTML/component preview as soon as direction aligns.
-- **Respect domain seams:** Never alter `[INV-xx]` business rules. If a layout change implies new API or state contracts, note them for `software-design` or `implement`.
+- **Respect domain seams:** Never invent or alter `[INV-xx]` business rules to fit a screen. Surface any contract changes the proposed experience would require.
 
 ## Collaborative Flow
 
@@ -40,7 +40,7 @@ Invite natural feedback (adjust tone, blend elements, or go straight to preview)
   1. *First-glance anchor:* Does your eye land on the right decision/status immediately?
   2. *Breathing room:* Does the density feel calm or cramped?
   3. *Contrast:* Is the primary action unmistakably distinct from secondary noise?
-- Refine in 1–2 fast visual rounds, then hand off to `implement` (writing to `docs/` only if explicitly requested).
+- Refine in 1–2 fast visual rounds. If the experience changes what the business allows or requires, clarify that first with `minimal-domain-modeling`. Once the rules are clear, route new public API or system state contracts to `software-design`. Hand off presentation changes within existing contracts to `implement` only when implementation is requested. Write to `docs/` only if explicitly requested.
 
 ## References
 

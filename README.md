@@ -1,77 +1,96 @@
 # Minimal Domain Modeling
 
-**Logical design first. If you haven't decided what to build, don't start
-implementing it.**
+**Agent Skills for the software development lifecycle, from clarifying business
+intent to reviewing what changed.**
 
-## Core Philosophy
+Carry the same business decision from the first conversation through design,
+code, tests, and docs. Separate business concepts before choosing technical
+structures, and keep the link between a confirmed rule and the code that
+enforces it. Domain modeling is the semantic starting point, not a mandatory
+step: if the rule is clear and the change stays within existing contracts,
+start with `implement`.
 
-**The fundamental problem in software design is managing complexity.**
+## Lifecycle
 
-Complexity makes systems hard to understand and modify. The goal is to minimize complexity through:
-- Strategic (not tactical) programming
-- Deep modules with simple interfaces
-- Information hiding
-- Eliminating special cases and exceptions
-- Good names and obvious code
-- Clear abstractions
+Start where the next decision is blocked. Solid arrows show typical handoffs;
+dotted arrows show where to return when evidence changes the decision.
 
+```mermaid
+flowchart TD
+    model["Clarify business meaning"] -->|"Confirmed concepts and invariants"| design["Design software boundaries"]
+    design -->|"Approved interfaces and failure behavior"| build["Implement and verify"]
+    build -->|"Diff and verification evidence"| diff["Review behavioral changes"]
+    build -->|"Change evidence"| docs["Sync docs and close handoffs"]
+    diff -->|"Doc drift"| docs
+    review["Diagnose existing code"] -->|"Evidence and redesign direction"| design
+    ui["Explore and prototype UI"] -->|"New interface or state contract"| design
+    ui -->|"Existing contracts suffice"| build
 
-Use AI to clarify intent, expose tradeoffs, and produce information-dense outputs
-that help you make decisions, not simply generate more code.
+    review -.->|"Disputed business rule"| model
+    ui -.->|"Changes a business rule"| model
+    design -.->|"Unresolved business rule"| model
+    build -.->|"Unclear or changing business rule"| model
+    build -.->|"Technical contract or dependency must change"| design
+    diff -.->|"Unconfirmed business rule"| model
+    diff -.->|"Leaking technical boundary"| design
+    docs -.->|"Conflicting business intent"| model
+    docs -.->|"Conflicting technical contract"| design
+    docs -.->|"Code diverges from an agreed contract"| build
+```
 
-Establish the business concepts, responsibilities, rules, and intended behavior
-before choosing technical structures. If these are already clear, proceed without
-unnecessary modeling.
+The developer confirms consequential decisions; the agent carries out approved
+work and pauses if new evidence challenges an agreed boundary. A design or
+review request alone does not authorize code changes.
 
-This repository provides portable Agent Skills for that work, from clarifying
-business meaning to designing software and implementing agreed changes.
+## One invariant across the lifecycle
 
-## Choose by Decision Bottleneck
+Suppose a request can stay pending while its reviewer changes. A conversation
+about reassignment and parallel review leads the team to distinguish the
+request, its review slots, and the assignments filling those slots.
 
-Pick the entry point matching your current decision bottleneck—not a rigid pipeline.
-Local changes with clear behavior and established contracts go straight to `implement`.
+1. **Model:** Confirm `[INV-01]`: each review slot has at most one active assignment. Parallel review is allowed across distinct slots.
+2. **Design:** Give one assignment operation responsibility for that invariant. Define what it returns when a slot is already occupied.
+3. **Implement and verify:** Test that a second active assignment to the same slot is rejected and that an expired assignment can be replaced.
+4. **Review and sync:** Explain in the diff that reassignment after expiry is now supported while `[INV-01]` still holds. Update the authoritative guide only if its account of reassignment is now stale.
 
-| Stage | Your Bottleneck / Question | Skill | Interaction Mode |
-| --- | --- | --- | --- |
-| **1. Clarify** | Business concepts are tangled, or `[INV-xx]` invariants are unclear | [minimal-domain-modeling](skills/minimal-domain-modeling/SKILL.md) | **Dialogue:** Compare models and challenge rules; confirm at design handoff |
-| **2. Diagnose** | Existing code feels tangled—is refactoring worth the migration cost? | [code-structure-review](skills/code-structure-review/SKILL.md) | **Gate:** Stops with Top-3 ROI Card |
-| **2. Design** | Need clean module boundaries, minimal public seams, and failure contracts | [software-design](skills/software-design/SKILL.md) | **Gate:** Stops with Seam Decision Card |
-| **2. UI** | Need comparable UI layout options, hierarchy, and interaction states | [ui-design](skills/ui-design/SKILL.md) | **Gate:** Stops with Layout Options Card |
-| **3. Build** | Contracts are clear—write code and tests (supports TDD red-green-refactor) | [implement](skills/implement/SKILL.md) | **Autonomous:** Single-line progress; interrupts only on drift/test tripwires |
-| **4. Ship** | Distill code diffs into semantic shifts, risks, and commit messages | [semantic-diff](skills/semantic-diff/SKILL.md) | **Artifact:** Commit draft + Top-3 risks |
-| **4. Sync** | Keep project docs aligned with code, or close out temporary handoffs | [documentation-management](skills/documentation-management/SKILL.md) | **Artifact / Gate:** Sync list; stops on conflicts |
+## Choose a skill
 
-*Background policy:* [communication-policy](skills/communication-policy/SKILL.md)
-is designed to be mounted once in `AGENTS.md` (see [installation guide](docs/installation.md))
-rather than invoked manually per task.
+| Start here when... | Skill | What you get |
+| --- | --- | --- |
+| Business concepts or rules are unclear | [minimal-domain-modeling](skills/minimal-domain-modeling/SKILL.md) | Agreed concept boundaries, scoped invariants, and their owners |
+| You're unsure whether existing code is worth restructuring | [code-structure-review](skills/code-structure-review/SKILL.md) | Evidence and a prioritized redesign direction, or a case for leaving it alone |
+| You need to decide how a screen should work and feel | [ui-design](skills/ui-design/SKILL.md) | A visual preview or UI spec, with any new contract needs called out |
+| Modules, public interfaces, or failure behavior must be decided | [software-design](skills/software-design/SKILL.md) | A design proposal that ties interfaces to business rules and explains migration impact |
+| The design is approved or the change fits existing contracts | [implement](skills/implement/SKILL.md) | Code and verification evidence, with test-first development when appropriate |
+| You need to explain what a diff changes and who it affects | [semantic-diff](skills/semantic-diff/SKILL.md) | Behavioral changes, risks, and a commit proposal |
+| Docs may be stale or a temporary handoff is complete | [documentation-management](skills/documentation-management/SKILL.md) | An evidence-backed sync, audit, or closeout plan |
 
-When the goal or consequential design decisions are unresolved, clarify them
-before implementation. Design and review requests alone do not authorize code
-changes.
+[Communication policy](skills/communication-policy/SKILL.md) applies across the
+lifecycle, not as a separate stage. See the [installation guide](docs/installation.md#activate-communication-policy-after-installation)
+for persistent activation through `AGENTS.md` where supported.
 
 ## Get Started
 
-With Node.js, npm, and Git available, run this from your target project's root:
+With Node.js, npm, and Git available, install the skill you need from your
+target project's root:
 
 ```sh
 npx skills add hancuke/minimal_domain_modeling --skill minimal-domain-modeling
 ```
 
-Select your target agent during installation. Load the installed skill using
-that agent's invocation mechanism, then provide your requirement. For example:
+Select your target agent during installation, then use its invocation mechanism
+to load the skill. For an unclear requirement, ask:
 
-> Help me clarify this requirement before implementation. Identify the essential
-> concepts, responsibilities, business rules, and unresolved decisions. Do not
-> write code yet.
->
-> Requirement: [describe the problem and desired outcome]
+> Reviewers can change before a request is decided. Compare ways to model that
+> relationship using reassignment and parallel review. Help me identify what
+> must always hold. Don't write code yet.
 
-Installation does not guarantee automatic activation. See the
-[installation guide](docs/installation.md) for activation, other skills and their
-dependencies, global installation, and upgrades.
+For a bounded change, install and start with `implement` instead:
 
-## Further Reading
+> Show the existing assignment expiry time on the review screen. Use the
+> current API and leave assignment behavior unchanged.
 
-- [Installation and activation](docs/installation.md)
-- [Repository maintenance and authoring sources](docs/maintaining.md)
-- [Skill authoring policy](docs/skill-policy.md)
+Installation does not guarantee automatic activation. See
+[installation and activation](docs/installation.md) for standalone and
+cross-skill setups, or [maintaining](docs/maintaining.md) for repository and
+authoring guidance.

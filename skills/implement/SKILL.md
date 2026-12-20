@@ -17,7 +17,13 @@ developer **only** when a boundary or test tripwire fires.
   > ⚠️ **Tripwire: <Unapproved Design / Design Drift / Test Immutability>**
   > **Expected Contract:** <Agreed seam or `[INV-xx]`> · **Observed Conflict:** <What broke>
   > **Impact:** <Callers/files affected>
-  > **Next:** `[1] Return to software-design with drift delta` | `[2] Keep existing seam & adjust local code` | `[3] Inspect conflict lines`
+  > **Next:** `[1] Route the conflict to the owning skill` | `[2] Adjust locally if all contracts and frozen assertions still hold` | `[3] Inspect conflict lines`
+
+For `[1]`, take any missing, disputed, or changing business rule to
+`minimal-domain-modeling`. Take missing design approval or changes to public
+interfaces, dependency direction, or failure behavior to `software-design`.
+If a frozen test exposes a conflict, inspect the assertion and route the
+underlying contract question; do not weaken the test to proceed.
 
 ## Contract
 
@@ -25,7 +31,7 @@ developer **only** when a boundary or test tripwire fires.
 | --- | --- |
 | **Inputs** | Approved software design, or bounded change with established contracts/conventions. |
 | **Refuse & Redirect** | Refuse coding without an implementation request or missing required design approval. Refuse redesigning public seams or inventing `[INV-xx]` rules (`software-design` / `minimal-domain-modeling`). |
-| **Handoff Targets** | Public seam, dependency direction, or failure-contract changes ➔ `software-design`. Missing business rules ➔ `minimal-domain-modeling`. |
+| **Handoff Targets** | Public seam, dependency direction, or failure-contract changes ➔ `software-design`. Missing, disputed, or changing business rules ➔ `minimal-domain-modeling`. |
 | **Tripwire Gates** | 1. **Unapproved Gate:** Missing required design approval ➔ redirect to `software-design`.<br>2. **Design Drift Gate:** Code discovery forces public seam / `[INV-xx]` change ➔ stop with Tripwire Card.<br>3. **Test Immutability (TDD):** Never weaken frozen assertions to pass. |
 | **Scope** | Private helpers, local loops, naming, and test fixtures are strictly autonomous. Do not create duplicate handoff docs. |
 
