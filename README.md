@@ -33,7 +33,7 @@ Local changes with clear behavior and established contracts go straight to `impl
 
 | Stage | Your Bottleneck / Question | Skill | Interaction Mode |
 | --- | --- | --- | --- |
-| **1. Clarify** | Business rules, concepts, or `[INV-xx]` invariants are fuzzy or conflicting | [minimal-domain-modeling](skills/minimal-domain-modeling/SKILL.md) | **Gate:** Stops with a Decision Card |
+| **1. Clarify** | Business concepts are tangled, or `[INV-xx]` invariants are unclear | [minimal-domain-modeling](skills/minimal-domain-modeling/SKILL.md) | **Dialogue:** Compare models and challenge rules; confirm at design handoff |
 | **2. Diagnose** | Existing code feels tangled—is refactoring worth the migration cost? | [code-structure-review](skills/code-structure-review/SKILL.md) | **Gate:** Stops with Top-3 ROI Card |
 | **2. Design** | Need clean module boundaries, minimal public seams, and failure contracts | [software-design](skills/software-design/SKILL.md) | **Gate:** Stops with Seam Decision Card |
 | **2. UI** | Need comparable UI layout options, hierarchy, and interaction states | [ui-design](skills/ui-design/SKILL.md) | **Gate:** Stops with Layout Options Card |

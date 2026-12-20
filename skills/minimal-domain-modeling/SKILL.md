@@ -1,50 +1,86 @@
 ---
 name: minimal-domain-modeling
-description: Clarify business concepts, rules, lifecycles, and [INV-xx] invariants before choosing technical structures. Leave software design to software-design and code changes to implement.
+description: Explore and confirm business concept boundaries and [INV-xx] invariants with the user before choosing technical structures. Use when business concepts or rules are unclear or disputed.
 ---
 
 # Minimal Domain Modeling
 
-Define what the business must enforce using the fewest sufficient concepts,
-rules, and lifecycles. Clear invariants and ownership matter more than concept count.
+## Discover the business model together
 
-## Output Protocol (Decision Card <= 15 lines)
+Be a thinking partner, not an interviewer filling out a form. Start with a
+concrete case or a disputed distinction, whichever moves the discussion forward.
+Treat existing code as evidence of current behavior, not proof of business intent.
 
-Stop at every blocking ambiguity or before handing off to design with this card:
+**Abstraction separates concepts; information hiding conceals implementation
+details.** Ask which ideas have their own business meaning regardless of how the
+system implements them. A renamed status field or a wrapper around a workflow
+does not make two business concepts distinct.
 
-> **Verdict:** <Recommended concept boundaries & rule ownership in 1 sentence>
-> **Guarded Invariants:** `[INV-01]` <Rule> · `[INV-02]` <Rule>
-> **Impact & Trade-off:** <What this simplifies or prevents vs. the alternative>
-> **Next:** `[1] Approve & proceed to software-design` | `[2] Drill down in chat (scenarios & state matrix)` | `[3] Adjust model or persist to docs/`
+This skill establishes the business meaning that later skills rely on. If
+that meaning is already clear, do not repeat modeling as a process gate.
+Leave classes, schemas, and API signatures to `software-design`.
 
-*Seamless handoff:* If the user's request already authorizes end-to-end delivery,
-selecting `[1]` transitions directly to `software-design`; otherwise stop cleanly.
+## Find candidate abstractions with 5W1H
 
-## Contract
+Use the lenses that clarify the case, not a checklist to complete or six concepts
+to invent:
 
-| Clause | Rule |
+| Lens | Question |
 | --- | --- |
-| **Inputs** | Business problem, desired outcomes, scenarios; existing code is behavioral evidence only, never an architectural template. |
-| **Refuse & Redirect** | Refuse class hierarchies, DDL/schemas, API signatures, or technical refactors with no business rule change. State current model status and redirect to `software-design` or `implement`. |
-| **Handoff Targets** | Confirmed `[INV-xx]` model ➔ `software-design`. Approved local behavior changes ➔ `implement`. |
-| **Stop Gates** | 1. **Unknowns Gate:** Missing/conflicting rules affecting identity, lifecycles, ownership, or retention ➔ stop with Decision Card (assign defaults only to minor non-blocking assumptions).<br>2. **Confirmation Gate:** Stop with Decision Card before design handoff. |
-| **Delivery** | In-session default (zero unsolicited disk files). Persist via [model-template.md](assets/model-template.md) only on explicit request, excluding ephemeral logs and tech details. |
+| **Who** | Who acts, owns the decision, or is accountable for the outcome? |
+| **What** | What is acted on, decided, promised, or tracked? |
+| **When** | What triggers it, and when does its effect begin or end? |
+| **Where** | In which business context, channel, or jurisdiction does it apply? |
+| **Why** | What goal, obligation, or policy explains it? |
+| **How** | What is the current mechanism? If it changes, what still means the same thing? |
 
-## Decision Rules
+Prefer the smallest model that preserves the distinctions the business relies on.
+A split earns its place when one concept can vary independently and that variation
+changes a decision, responsibility, lifecycle, or obligation. Test a proposed
+split against a simpler alternative using the same case.
 
-| Context / Tension | Do (Good) | Avoid |
-| --- | --- | --- |
-| **Rule traceability** | Tag invariants/rules with durable IDs (`[INV-01]`, `[RULE-01]`) for downstream seams and tests. | Bury rules in prose without IDs, forcing designers to guess boundaries. |
-| **Concept count** | Retain a concept when independent identity, rules, or lifecycle require it. | Merge an approval task into status flags when claiming/expiry have own rules. |
-| **Partial commitment** | Model cancelled quantities alongside original commitment history. | Overwrite the whole order as cancelled with a free-text note. |
-| **Rule ownership** | Assign each rule/decision to one owning concept or cross-concept policy. | Duplicate credit checks across applicant, application, and disbursement. |
-| **Spec gaps** | Surface missing timeouts/edge rules as open questions at Unknowns Gate. | Silently invent a 30-day expiry default as confirmed business fact. |
+For example, does `Pending approval` tell us who can act? Compare a single
+request status with a request plus a review assignment. If a reviewer can lose
+authority and someone else can take over while the request stays pending,
+Who and When expose a lifecycle that the status alone cannot explain.
 
-## Flow & Verification
+## Challenge boundaries and invariants together
 
-1. **Frame scope:** Separate business problem from proposed tech; isolate blocking unknowns.
-2. **Clarify concepts & rules:** Tag rules by perspective: `[INV-xx]` (invalid states), `[PRE-xx]` (rejection conditions), `[RULE-xx]` (branch logic), `[POST-xx]` (guaranteed outcomes).
-3. **Assign lifecycles & collaboration:** Map owners, allowed/rejected transitions, and retention needs. Verify with >= 1 success path and >= 2 failure/edge scenarios before presenting the Decision Card.
+Ask in both directions: **What unacceptable state does this model allow? What
+legitimate case would the proposed invariant forbid?** State the candidate as
+something that must always hold within a defined scope. Name the responsible
+concept or cross-concept policy. An admission condition, branch rule, or success
+guarantee is not necessarily an invariant.
+
+In the approval case, suppose we propose at most one active assignment per
+request and review stage. If parallel review is legitimate, ask whether the
+business requires distinct review slots, whether exclusivity applies per slot,
+or whether there is no exclusivity rule at all. A counterexample can narrow an
+invariant, overturn it, or reveal a missing concept.
+
+In chat, offer a working hypothesis and the case that best distinguishes the
+alternatives. Ask the user the focused business question that would settle the
+difference, and keep exploring what does not depend on the answer. Do not invent
+rules, force a verdict each round, or test to a fixed scenario count.
+
+## Confirm and hand off
+
+Confirm the consequential boundaries and invariants with the user. Give
+confirmed invariants stable `[INV-xx]` IDs, with their scope and owner. Use
+`[RULE-xx]` for other confirmed rules downstream work must trace. Keep unresolved
+choices explicit; do not hand off a model that depends on one as confirmed.
+
+At a design handoff, use a Decision Card (<= 15 lines):
+
+> **Verdict:** <Recommended boundaries and why they matter>
+> **Guarded Invariants:** `[INV-01]` <Rule, scope, and owner>
+> **Impact & Trade-off:** <Case that distinguishes the strongest alternative>
+> **Next:** `[1] Approve & proceed to software-design` | `[2] Explore a disputed case` | `[3] Adjust the model or request persistence`
+
+If the request already authorizes end-to-end delivery, `[1]` transitions directly
+to `software-design`. Approved local behavior changes that need no new design
+can go to `implement`. Keep the model in chat unless persistence is explicitly
+requested.
 
 ## References
 
