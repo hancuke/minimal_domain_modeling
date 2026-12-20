@@ -26,16 +26,16 @@ flowchart TD
     ui["Explore and prototype UI"] -->|"New interface or state contract"| design
     ui -->|"Existing contracts suffice"| build
 
-    review -.->|"Disputed business rule"| model
-    ui -.->|"Changes a business rule"| model
-    design -.->|"Unresolved business rule"| model
-    build -.->|"Unclear or changing business rule"| model
-    build -.->|"Technical contract or dependency must change"| design
-    diff -.->|"Unconfirmed business rule"| model
-    diff -.->|"Leaking technical boundary"| design
-    docs -.->|"Conflicting business intent"| model
-    docs -.->|"Conflicting technical contract"| design
-    docs -.->|"Code diverges from an agreed contract"| build
+    review -. Disputed business rule .-> model
+    ui -. Changes a business rule .-> model
+    design -. Unresolved business rule .-> model
+    build -. Unclear or changing business rule .-> model
+    build -. Technical contract or dependency must change .-> design
+    diff -. Unconfirmed business rule .-> model
+    diff -. Leaking technical boundary .-> design
+    docs -. Conflicting business intent .-> model
+    docs -. Conflicting technical contract .-> design
+    docs -. Code diverges from an agreed contract .-> build
 ```
 
 The developer confirms consequential decisions; the agent carries out approved
