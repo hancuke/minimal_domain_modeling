@@ -47,7 +47,7 @@ With Node.js, npm, and Git available, install the skill you need from your
 target project's root:
 
 ```sh
-npx skills add hancuke/minimal_domain_modeling --skill minimal-domain-modeling
+npx skills add hancuke/minimal_domain_modeling 
 ```
 
 Select your target agent during installation, then use its invocation mechanism
