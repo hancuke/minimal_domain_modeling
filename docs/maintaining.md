@@ -38,6 +38,7 @@ minimal_domain_modeling/
     |-- software-design/
     |   |-- SKILL.md
     |   `-- references/
+    |       |-- persistence-and-boundaries.md
     |       `-- state-and-transitions.md
     |-- implement/
     |   |-- SKILL.md
@@ -89,11 +90,14 @@ depending on this repository's absolute paths, scripts, or network access.
 
 `software-design` owns the choice of engineering structures under confirmed
 business rules. Its main skill contains the problem-first selection guidance;
-its local `references/state-and-transitions.md` is read when operation legality
-depends on lifecycle state or transition rules are scattered. This reference
-supports design decisions without requiring the State pattern or a framework.
-Add further method references only when real tasks establish a need, and keep
-their reading conditions in the main skill rather than loading a pattern catalog.
+its local `references/persistence-and-boundaries.md` is read when a design
+persists business facts, fulfills retention obligations, guards `[INV-xx]` under
+concurrency, or coordinates external side effects; its local
+`references/state-and-transitions.md` is read when operation legality depends on
+lifecycle state or transition rules are scattered. This reference supports
+design decisions without requiring the State pattern or a framework. Add further
+method references only when real tasks establish a need, and keep their reading
+conditions in the main skill rather than loading a pattern catalog.
 
 General writing rules are maintained only in
 [communication-policy/SKILL.md](../skills/communication-policy/SKILL.md);
