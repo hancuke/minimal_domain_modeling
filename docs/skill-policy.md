@@ -14,8 +14,7 @@ force one rigid template onto all skills.
 | **1. Deliberative Gate** | `minimal-domain-modeling`, `code-structure-review`, `software-design` | Agent frames trade-offs and recommends a stance; human decides before downstream work. Domain modeling explores alternatives in chat before asking for confirmation. | **Decision Card** (<= 15 lines): Verdict, Guarded Contract/Impact, Alternative/Options, `Next [1]/[2]/[3]`. For domain modeling, use the card at design handoff, not during exploration. |
 | **2. Design Studio** | `ui-design` | Senior-designer lead: diagnose/subtract first, take an opinionated structural + aesthetic stance, and calibrate via visual preview. | **Opinionated Proposal & Prototype Critique**: Top-3 diagnosis or stance + 1 contrast, followed by lightweight preview rounds. |
 | **2. Guardrail Loop** | `implement` (includes TDD execution mode) | Align once on placement/backlog; execute autonomously in silence; interrupt **only** on tripwires. | **Single-line progress** (`[1/3] ✓ ...`); **Tripwire Card** only on drift, missing seam, or test tampering. |
-| **3. Distill & Act** | `semantic-diff` | Extract verified facts from diffs; present ready-to-run artifacts and bounded actions. | **Artifact-First Card**: Ready artifact (commit/sync list), Top-3 risks, `Next [1]/[2]/[3]`. |
-| **4. Meta-Policy** | `communication-policy` | Cross-cutting output rules; no standalone workflow or approval gates. | **Output Checklist & Format Routing** (loaded via `AGENTS.md`). |
+| **3. Meta-Policy** | `communication-policy` | Cross-cutting output rules; no standalone workflow or approval gates. | **Output Checklist & Format Routing** (loaded via `AGENTS.md`). |
 
 ## Standard SKILL.md Skeleton (Target: 70–100 Lines)
 
@@ -37,7 +36,7 @@ and confirmation rather than a contract matrix or a fixed sequence of steps.
 - **Seamless handoff on `[1]`:** When the user's original request already authorizes end-to-end delivery and they choose `[1] Approve & proceed`, transition directly to the next phase instead of making them copy-paste prompts. Stop cleanly only when the user requested review/design only.
 - **Two-tier on-demand disclosure:** Keep default responses <= 15 lines in-session with zero unsolicited disk files. Provide Tier 1 (scenario traces, edge cases) in chat on `[2]`, and Tier 2 (durable files under `docs/`) on `[3]` or explicit request. In domain modeling, bring discriminating scenarios into the exploratory conversation without waiting for `[2]`.
 - **Rule of Top-3 leverage:** Never dump more than 3 primary findings or risks; fold secondary observations into Tier-1 drill-downs.
-- **Traceable invariant lineage:** Tag business rules (`[INV-xx]`, `[RULE-xx]`) and carry them from domain modeling into design seams, TDD assertions, semantic diffs, and docs.
+- **Traceable invariant lineage:** Tag business rules (`[INV-xx]`, `[RULE-xx]`) and carry them from domain modeling into design seams, TDD assertions, commit messages, and docs.
 - **Graceful degradation for optional cross-skill refs:** Skills must remain usable if installed standalone; if an optional cross-skill reference is missing on disk, apply core principles and mark affected judgments provisional.
 - **High signal density:** Omit filler, narrative transitions, and duplicated delivery clauses across sections.
 

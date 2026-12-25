@@ -32,6 +32,7 @@ without sacrificing correctness, evidence, or required boundaries.
 | **Two-tier disclosure** | Default to <= 15 lines in-session; expand traces on `[2]`, write `docs/` only on `[3]`. | Dump 200-line traces or create unsolicited `.md` files on disk. |
 | **Consequence filtering** | Elevate `[INV-xx]`, public seams, and breaking changes; automate local helpers. | Interrupt the user to ask what to name a private helper or test fixture. |
 | **Constructive redirect** | State the boundary, current status, and next step/skill to run. | Stop with a bare "Request refused." |
+| **Commit proposals** | Read `git diff --cached` (or working tree) only; propose `type(scope): <behavior> [INV-xx]` + <= 3 risks, then stop for confirmation. | Run test suites, scan repo-wide callers/docs, or edit files when asked for a commit message. |
 
 ## Format Routing (Match Output to Task)
 
@@ -39,6 +40,6 @@ without sacrificing correctness, evidence, or required boundaries.
 | --- | --- | --- |
 | **Deliberative Gate** (`modeling`, `review`, `design`, `ui`) | Verdict, guarded `[INV-xx]`/seam, cost/options | Decision Card (<= 15 lines) + `[1]/[2]/[3]` |
 | **Guardrail Loop** (`implement` / TDD) | Silent progress; alerts only on drift | Single-line progress; Tripwire Card on breach |
-| **Distill & Act** (`semantic-diff`) | Ready-to-run artifact + Top-3 risks | Artifact-First Card + `[1]/[2]/[3]` |
+| **Commit / Diff Summary** | Ready commit message + Top-3 behavioral risks | `type(scope): <summary> [INV-xx]` + <= 3 bullets |
 | **Conversational / Research** | Direct answer + confidence/limits | Conclusion, evidence, limits |
 

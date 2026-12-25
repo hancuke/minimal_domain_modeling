@@ -14,7 +14,6 @@ enforces it.
 graph LR
     A["Clarify intent"] --> B["Design"]
     B --> C["Implement and verify"]
-    C --> D["Review changes"]
 ```
 
 ## Choose a skill
@@ -26,7 +25,6 @@ graph LR
 | Design the user experience (when UI is involved) | [ui-design](skills/ui-design/SKILL.md) | Refine layout and interactions through a preview or UI spec; flag new contract needs without changing business rules. |
 | Design the software | [software-design](skills/software-design/SKILL.md) | Turn confirmed behavior into module boundaries, public interfaces, and failure contracts; plan migration where needed. |
 | Implement & verify | [implement](skills/implement/SKILL.md) | Write code and tests within established or approved contracts; verify observable behavior. |
-| Review changes | [semantic-diff](skills/semantic-diff/SKILL.md) | Explain what changed, whom it affects, and what risks remain; sync affected docs, close temporary handoffs, and propose a commit message. |
 | Across all stages | [communication-policy](skills/communication-policy/SKILL.md) | Make conclusions, evidence, and uncertainty clear without taking over business or technical decisions. |
 
 **Start where the decision is blocked.** Model unclear business rules, design

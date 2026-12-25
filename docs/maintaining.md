@@ -46,10 +46,6 @@ minimal_domain_modeling/
     |       |-- tdd-loop.md
     |       |-- mocking.md
     |       `-- tests.md
-    |-- semantic-diff/
-    |   |-- SKILL.md
-    |   `-- scripts/
-    |       `-- analyze_diff.py
     `-- ui-design/
         |-- SKILL.md
         `-- references/
