@@ -48,7 +48,7 @@ underlying contract question; do not weaken the test to proceed.
 
 1. **Validate contract & map placement:** Confirm design approval and check existing callers/tests against assumptions. Present a concise `Code Placement Map` (and `Slice Backlog` if working test-first) only for multi-responsibility changes.
 2. **Execute autonomously:** Implement the smallest coherent change (or run [tdd-loop.md](references/tdd-loop.md) for test-first work). Stop only if a Tripwire fires.
-3. **Verify behavior & boundaries:** Run tests, type-checks, and linters; inspect actual imports to confirm zero SQL/protocol leaks into business entry points. Report changed files, check outputs, and any unverified limits.
+3. **Verify behavior & boundaries:** Run tests, type-checks, and linters; inspect actual imports to confirm zero SQL/protocol leaks into business entry points. If public/external entrypoints (API, CLI, schema, or env vars in `README.md`) changed, sync those entrypoint docs; leave internal module details to code and types. Report changed files, check outputs, and any unverified limits.
 
 ## References (Test-First Mode)
 

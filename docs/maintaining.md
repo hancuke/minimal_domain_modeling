@@ -50,8 +50,6 @@ minimal_domain_modeling/
     |   |-- SKILL.md
     |   `-- scripts/
     |       `-- analyze_diff.py
-    |-- documentation-management/
-    |   `-- SKILL.md
     `-- ui-design/
         |-- SKILL.md
         `-- references/

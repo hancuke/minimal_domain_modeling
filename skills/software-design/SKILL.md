@@ -34,7 +34,7 @@ trigger re-approval.
 | **Refuse & Redirect** | Refuse writing code without design approval, standalone reviews with no target-design intent (`code-structure-review`), or inventing business rules (`minimal-domain-modeling`). |
 | **Handoff Targets** | Approved layout + seams + persistence/error contracts + migration plan ➔ `implement`. Unresolved business rules ➔ `minimal-domain-modeling`. |
 | **Stop Gates** | 1. **Business Ambiguity Gate:** Missing/conflicting business rules or retention obligations materially change structure ➔ stop and clarify.<br>2. **Design Approval Gate:** Stop with Seam Decision Card before any code edits. |
-| **Delivery** | In-session default. Create `docs/handoffs/<task>.md` only on `[3]` or explicit request. |
+| **Delivery** | In-session default. Create `docs/handoffs/<task>.md` only on `[3]` or explicit request; record a concise `docs/decisions/ADR-xxx.md` (marking superseded ones `Superseded`) only for consequential, hard-to-reverse boundary decisions on request. |
 
 ## Decision Rules
 

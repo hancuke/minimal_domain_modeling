@@ -16,6 +16,10 @@ without sacrificing correctness, evidence, or required boundaries.
   or sacrifice decision-critical constraints for brevity.
 - **Artifact separation:** Keep execution logs, change lists, and approval
   history out of durable business models or specs.
+- **Documentation hygiene:** Keep one authoritative source per fact (update
+  module docs in place, link instead of copying); never treat current code as
+  business intent or rewrite ADR history (`Superseded` instead); delete or
+  archive temporary `docs/handoffs/` once implemented.
 
 ## Core Rules
 
@@ -35,6 +39,6 @@ without sacrificing correctness, evidence, or required boundaries.
 | --- | --- | --- |
 | **Deliberative Gate** (`modeling`, `review`, `design`, `ui`) | Verdict, guarded `[INV-xx]`/seam, cost/options | Decision Card (<= 15 lines) + `[1]/[2]/[3]` |
 | **Guardrail Loop** (`implement` / TDD) | Silent progress; alerts only on drift | Single-line progress; Tripwire Card on breach |
-| **Distill & Act** (`semantic-diff`, `doc-man`) | Ready-to-run artifact + Top-3 risks | Artifact-First Card + `[1]/[2]/[3]` |
+| **Distill & Act** (`semantic-diff`) | Ready-to-run artifact + Top-3 risks | Artifact-First Card + `[1]/[2]/[3]` |
 | **Conversational / Research** | Direct answer + confidence/limits | Conclusion, evidence, limits |
 

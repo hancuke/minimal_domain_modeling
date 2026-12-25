@@ -80,7 +80,9 @@ At a design handoff, use a Decision Card (<= 15 lines):
 If the request already authorizes end-to-end delivery, `[1]` transitions directly
 to `software-design`. Approved local behavior changes that need no new design
 can go to `implement`. Keep the model in chat unless persistence is explicitly
-requested.
+requested; on `[3]` or explicit persistence, update the authoritative module doc
+(`docs/modules/<mod>.md`) in place using [model-template.md](assets/model-template.md),
+stating each fact once without task change logs.
 
 ## References
 
